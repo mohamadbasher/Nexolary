@@ -4,9 +4,8 @@ import { expect, test } from "@playwright/test";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 test.describe("home: each section has its own shape", () => {
-  test("hero sample screen, bento, tiles, timeline, checklist; every section is measured", async ({ page }) => {
+  test("hero, bento, tiles, timeline, checklist; every section is measured", async ({ page }) => {
     await page.goto("/en");
-    await expect(page.locator(".hero .mk[role=img]")).toHaveAttribute("aria-label", /\S/);
     await expect(page.locator(".hero .reply-note")).toBeVisible();
     await expect(page.locator("#services .bento-card")).toHaveCount(6);
     await expect(page.locator("#services .svc-chips a")).toHaveCount(17);

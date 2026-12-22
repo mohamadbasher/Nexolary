@@ -13,3 +13,8 @@ Items the owner chose to do later. Remove an item once it is done (keep the reco
 - Today the row shows 100% · 17 · 7 · 3 · 5 · ∞ (clean code, services, industries, languages, steps, upgrades). These describe us, not results.
 - When real numbers exist, swap in e.g. projects delivered, apps live in the stores, years of experience, average reply time.
 - Keep the same old-style row design the owner chose.
+
+## 3. Real project pictures — hero and services (saved 2026-12-22)
+- The owner removed the sample screens: no demo pictures until there is a live project to show.
+- When one is live and the client agrees: put a real screenshot in the hero (under the call to action, above the stats) and one in the first services card (“Websites & commerce”).
+- Use `next/image`, a short alt text in all three languages, and keep the page fast (one image above the fold, the rest lazy).

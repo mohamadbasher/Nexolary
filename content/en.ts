@@ -86,12 +86,6 @@ const en: Dict = {
     waFloat: "Chat with us on WhatsApp",
     waMessage: "Hi Nexolary, I came from your website and would like to talk about a project.",
     yours: "In your name",
-    mock: {
-      label: "Sample screen of an orders and stock system", sample: "Sample screen", app: "Orders & stock",
-      kpis: ["Orders today", "Awaiting approval", "Low stock"], chart: "Orders this week",
-      rows: ["Branch order #1042", "Supplier delivery #318", "Table 7 · kitchen"], status: ["Approved", "Pending", "Ready"],
-      table: "Table 7", items: ["Green salad", "Lentil soup"], send: "Send to kitchen", toast: "New order · Table 7",
-    },
   },
   hero: {
     po: "PO / 019", title: "Repeat a previous order", item: "Item", available: "Available", requested: "Requested",

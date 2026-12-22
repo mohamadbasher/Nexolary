@@ -7,7 +7,6 @@ import { GROUP_ORDER, INDUSTRIES, serviceById } from "@/content/catalog";
 import { CONTACT, whatsappHref } from "@/content/contact";
 import { pageMetadata } from "@/lib/seo";
 import HeroText from "@/features/home/HeroText";
-import HeroMockup from "@/features/home/HeroMockup";
 import { CtaBand, Faq, HeroFx, ReplyNote, SectionHead, Timeline } from "@/ui/blocks";
 import ContactLink from "@/ui/ContactLink";
 import { GROUP_ICONS, INDUSTRY_ICONS, IconArrow, IconChat, IconCheck, IconMail, IconPhone, IconShield, OWN_ICONS, TERM_ICONS } from "@/ui/icons";
@@ -24,22 +23,6 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return { ...pageMetadata({ locale, path: "", title: d.meta.siteTitle, description: d.meta.siteDescription }), title: { absolute: d.meta.siteTitle } };
 }
 
-/** A small storefront drawn in CSS for the large services card (decorative). */
-function SitePreview() {
-  return (
-    <div className="sp" aria-hidden="true">
-      <div className="sp-bar"><i /><i /><i /><span className="sp-url" /></div>
-      <div className="sp-body">
-        <div className="sp-nav"><span className="sp-logo" /><span className="l" /><span className="l" /><span className="l" /><span className="sp-cart num">2</span></div>
-        <div className="sp-hero"><span className="h" /><span className="h s" /><span className="sp-btn" /></div>
-        <div className="sp-products">
-          {[0, 1, 2].map((i) => <div className={`p p${i}`} key={i}><span className="img" /><span className="l" /><span className="l s" /></div>)}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default async function Home({ params }: P) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -48,7 +31,7 @@ export default async function Home({ params }: P) {
 
   return (
     <>
-      {/* #top — hero with a sample product screen */}
+      {/* #top — hero (a real project screenshot can go here once one is live and approved) */}
       <section className="hero hero-center" id="top">
         <HeroFx variant="home" />
         <div className="container">
@@ -58,7 +41,6 @@ export default async function Home({ params }: P) {
             <Link href={href(locale, "/contact")} className="btn btn-mint btn-hero">{L.heroCta} <IconArrow className="arrow" size={19} /></Link>
           </div>
           <ReplyNote text={L.replyPromise} className="hero-reply" />
-          <HeroMockup m={L.mock} />
           <ul className="stats">
             {L.stats.map((s) => (
               <li key={s.t}><span className="n grad">{s.n}</span><span className="t">{s.t}</span></li>
@@ -67,7 +49,7 @@ export default async function Home({ params }: P) {
         </div>
       </section>
 
-      {/* #services — bento: one large card with a screen, five smaller ones */}
+      {/* #services — bento: one wide card, then three, then a full-width strip */}
       <section className="section fx-sec svc-section" id="services" data-measure="services" aria-labelledby="svc-h">
         <div className="section-fx" aria-hidden="true">
           <span className="sfx-grid" />
@@ -93,7 +75,6 @@ export default async function Home({ params }: P) {
                       return <li key={id}><Link href={href(locale, `/services/${s.slug}`)}><span>{d.services[s.slug].title}</span></Link></li>;
                     })}
                   </ul>
-                  {gi === 0 && <SitePreview />}
                 </article>
               );
             })}
