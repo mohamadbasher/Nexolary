@@ -11,6 +11,12 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-22 — Getting ready to go live (not live yet)
+- **Added:** production settings in Vercel: sign-in secret, scheduled-job secret, privacy salt, site address `https://nexolary.com`, owner email `info@nexolary.com`. The secrets were generated on the PC and never shown.
+- **Added:** `vercel.json`: a daily job at 03:00 UTC (outbox and deleting visit counts older than 400 days), and server code in Frankfurt (`fra1`), closest to Israel.
+- **Changed:** `.vercelignore` now keeps the local database, local staff logins and env files from ever being uploaded. The old file from v1 did not exclude them.
+- **Waiting for:** the production database (Neon, created by the owner in Vercel → Storage), then the database setup, the owner login, and the deployment.
+
 ## 2026-12-22 — Contact box light on all sides; updates log; branch on GitHub
 - **Changed:** the soft violet light that showed only under the contact box (“Which step in your work takes too much time?”) now glows evenly from all four sides. Same light, same strength. It appears on every page that has this box.
 - **Added:** this updates log, linked from the README next to the future notes.

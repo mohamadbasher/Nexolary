@@ -1,6 +1,13 @@
+# Never upload: local database, local staff logins and sign-in secret, env files
+.data
+.env*
+!.env.example
+# Not needed on Vercel
 node_modules
 .next
 out
+test-results
+playwright-report
 devlog.txt
 *.log
-scripts
+*.tsbuildinfo
