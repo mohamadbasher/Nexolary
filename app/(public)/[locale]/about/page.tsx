@@ -1,0 +1,53 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { href, isLocale } from "@/lib/i18n";
+import { getDict } from "@/content";
+import { pageMetadata } from "@/lib/seo";
+import { CtaBand, PageHero } from "@/ui/blocks";
+import { IconCheck, IconClose } from "@/ui/icons";
+
+type P = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const d = getDict(locale);
+  return pageMetadata({ locale, path: "/about", title: d.about.title, description: d.about.intro });
+}
+
+export default async function About({ params }: P) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const d = getDict(locale);
+  const a = d.about;
+  return (
+    <>
+      <PageHero locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.nav.about }]} title={a.title} lead={a.intro} />
+      <section className="section">
+        <div className="container" style={{ display: "grid", gap: 56 }}>
+          <div className="prose" style={{ maxWidth: 760 }}>
+            <p className="lead" style={{ color: "var(--ink)" }}>{a.p1}</p>
+            <p className="lead">{a.p2}</p>
+          </div>
+          <div className="grid grid-2">
+            <div className="card">
+              <h2 style={{ fontSize: "1.3rem", marginBottom: 16 }}>{a.doTitle}</h2>
+              <ul className="checks">{a.doList.map((x) => <li key={x}><IconCheck size={18} /><span>{x}</span></li>)}</ul>
+            </div>
+            <div className="card">
+              <h2 style={{ fontSize: "1.3rem", marginBottom: 16 }}>{a.dontTitle}</h2>
+              <ul className="checks">{a.dontList.map((x) => <li key={x}><IconClose size={18} style={{ color: "var(--danger)" }} /><span>{x}</span></li>)}</ul>
+            </div>
+          </div>
+          <div>
+            <h2 style={{ marginBottom: 24 }}>{a.rolesTitle}</h2>
+            <ol className="steps">{a.roles.map((r) => <li key={r.t}><h3>{r.t}</h3><p>{r.d}</p></li>)}</ol>
+          </div>
+          <p><Link href={href(locale, "/process")} className="link-arrow">{d.nav.process}</Link></p>
+          <CtaBand title={d.home.contactTitle} text={d.home.contactSub} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
+        </div>
+      </section>
+    </>
+  );
+}

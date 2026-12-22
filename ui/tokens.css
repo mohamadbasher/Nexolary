@@ -1,0 +1,47 @@
+/* Nexolary design tokens. Proposed palette from the brand brief; owner approval pending. */
+:root {
+  --ink: #0c1930;
+  --ink-2: #132441;
+  --ink-3: #1b2f52;
+  --ink-line: #2a3d5e;
+  --ink-text: #c3cddc;
+  --paper: #fafbf8;
+  --white: #ffffff;
+  --pine: #006258;
+  --pine-2: #004d45;
+  --foam: #e1f7f0;
+  --mint: #6ff5d2;
+  --mint-2: #4fe3bd;
+  --indigo: #3649c5;
+  --slate: #43566b;
+  --line: #d9e2e5;
+  --line-2: #e9eef0;
+  --danger: #ad2831;
+  --danger-bg: #fbeced;
+  --warn: #8a4500;
+  --warn-bg: #fff1dd;
+  --ok-bg: #e1f7f0;
+
+  --font-ar: var(--nf-ar, "Noto Sans Arabic");
+  --font-he: var(--nf-he, "Noto Sans Hebrew");
+  --font-en: var(--nf-en, "Inter");
+  --font-body: var(--font-en), system-ui, "Segoe UI", Arial, sans-serif;
+
+  /* Spacing steps: 4 8 12 16 24 32 48 72 96 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 96px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 26px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(12 25 48 / 6%), 0 1px 1px rgb(12 25 48 / 4%);
+  --shadow-2: 0 10px 30px -12px rgb(12 25 48 / 22%), 0 2px 6px rgb(12 25 48 / 6%);
+  --shadow-3: 0 30px 70px -28px rgb(0 0 0 / 55%);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 160ms;
+  --t-med: 220ms;
+  --focus: 0 0 0 3px var(--paper), 0 0 0 5px var(--indigo);
+  --focus-dark: 0 0 0 3px var(--ink), 0 0 0 5px var(--mint);
+  --header-h: 68px;
+  --maxw: 1240px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; }
+}
