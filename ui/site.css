@@ -788,7 +788,8 @@ html[lang="ar"] .hero-center h1 { line-height: 1.38; letter-spacing: 0; }
     linear-gradient(var(--solid), var(--solid)) padding-box,
     conic-gradient(from var(--ang), transparent 0deg, rgb(124 92 255 / 95%) 50deg, rgb(33 212 253 / 95%) 95deg, transparent 150deg, transparent 360deg) border-box,
     linear-gradient(rgb(124 92 255 / 26%), rgb(124 92 255 / 26%)) border-box;
-  box-shadow: 0 40px 90px -50px rgb(124 92 255 / 70%);
+  /* The same soft violet light that used to show only under the box, now on all four sides */
+  box-shadow: 0 0 90px -10px rgb(124 92 255 / 70%);
 }
 .cta-band::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;

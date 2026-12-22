@@ -47,4 +47,10 @@ npm run test:e2e       # Playwright against http://localhost:3400 (start the ser
 | `ui/` | Design tokens, CSS, shared components |
 | `docs/` | Decisions, route map, release steps, evidence |
 
+## Notes we keep up to date
+
+- [docs/updates-log.md](docs/updates-log.md) — every change, newest first (add an entry with each change)
+- [docs/future-notes.md](docs/future-notes.md) — ideas the owner saved for later
+- [docs/decisions.md](docs/decisions.md) — why things were built the way they are
+
 See [docs/release.md](docs/release.md) before any deployment. Nothing in this branch has been deployed.
