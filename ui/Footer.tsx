@@ -48,7 +48,7 @@ export default function Footer({ locale, d, flush }: { locale: Locale; d: Dict; 
                 <li><ContactLink channel="phone" href={`tel:${CONTACT.phone.tel}`} locale={locale}><bdi className="ltr">{CONTACT.phone.display}</bdi></ContactLink></li>
               )}
               {CONTACT.whatsapp.verified && (
-                <li><ContactLink channel="whatsapp" href={whatsappHref("Nexolary")} locale={locale} external>{d.contactPage.whatsappLabel}</ContactLink></li>
+                <li><ContactLink channel="whatsapp" href={whatsappHref(d.look.waMessage)} locale={locale} external>{d.contactPage.whatsappLabel}</ContactLink></li>
               )}
             </ul>
           </div>

@@ -123,5 +123,31 @@ export async function insights(db: Kysely<DB>) {
   const byService = await db.selectFrom("lead").select(["service", (e) => e.fn.countAll<number>().as("n")]).groupBy("service").orderBy("n", "desc").execute();
   const events = await db.selectFrom("event").select(["name", (e) => e.fn.countAll<number>().as("n")])
     .where("day", ">=", sql<string>`current_date - 30`).groupBy("name").execute();
-  return { byStage, byMarket, byService, events };
+  return { byStage, byMarket, byService, events, visits: await visitStats(db) };
+}
+
+/** Anonymous visit counts for the last 30 days, grouped by one dimension of one event. */
+async function countBy(db: Kysely<DB>, name: string, dim: string, limit = 20) {
+  const rows = await db.selectFrom("event")
+    .select([sql<string>`coalesce(dims->>${dim}, '-')`.as("k"), (e) => e.fn.countAll<number>().as("n")])
+    .where("name", "=", name).where("day", ">=", sql<string>`current_date - 30`)
+    .groupBy(sql`1`).orderBy("n", "desc").limit(limit).execute();
+  return rows.map((r) => ({ k: String(r.k), n: Number(r.n) }));
+}
+
+/** What the owner wants to know: how many visits, where from, which pages, how far down the home page, which contact buttons. */
+export async function visitStats(db: Kysely<DB>) {
+  const [pages, devices, sources, sections, channels, buttons] = await Promise.all([
+    countBy(db, "page_view", "page"),
+    countBy(db, "page_view", "device"),
+    countBy(db, "page_view", "source"),
+    countBy(db, "section_view", "section"),
+    countBy(db, "contact_click", "channel"),
+    countBy(db, "contact_click", "variant"),
+  ]);
+  const all = await db.selectFrom("event").select((e) => e.fn.countAll<number>().as("n"))
+    .where("name", "=", "page_view").where("day", ">=", sql<string>`current_date - 30`).executeTakeFirst();
+  const total = Number(all?.n ?? 0);
+  const homeViews = pages.find((r) => r.k === "home")?.n ?? 0;
+  return { total, homeViews, pages, devices, sources: sources.filter((r) => r.k !== "-"), sections, channels, buttons };
 }

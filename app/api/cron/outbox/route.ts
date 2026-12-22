@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sql } from "kysely";
 import { timingSafeEqual } from "node:crypto";
 import { getDb } from "@/server/db";
 import { runOutbox } from "@/server/outbox";
@@ -16,6 +17,9 @@ function authorized(req: Request): boolean {
 
 export async function GET(req: Request) {
   if (!authorized(req)) return new NextResponse(null, { status: 401 });
-  const result = await runOutbox(await getDb());
-  return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
+  const db = await getDb();
+  const result = await runOutbox(db);
+  // Retention: anonymous visit counts are kept for about 13 months, then deleted.
+  const purged = await db.deleteFrom("event").where("day", "<", sql<string>`current_date - 400`).executeTakeFirst();
+  return NextResponse.json({ ...result, eventsPurged: Number(purged.numDeletedRows) }, { headers: { "Cache-Control": "no-store" } });
 }

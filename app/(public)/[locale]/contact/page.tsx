@@ -5,7 +5,7 @@ import { getDict } from "@/content";
 import { DEMO_IDS, INDUSTRY_SLUGS, SERVICES } from "@/content/catalog";
 import { CONTACT, whatsappHref } from "@/content/contact";
 import { pageMetadata } from "@/lib/seo";
-import { PageHero } from "@/ui/blocks";
+import { PageHero, ReplyNote } from "@/ui/blocks";
 import ContactLink from "@/ui/ContactLink";
 import { IconChat, IconMail, IconPhone } from "@/ui/icons";
 import EnquiryForm from "@/features/enquiry/EnquiryForm";
@@ -32,7 +32,8 @@ export default async function Contact({ params }: P) {
         <div className="container contact-grid">
           <div>
             <h2 className="sr-only">{d.form.title}</h2>
-            <p className="lead" style={{ marginBottom: 20 }}>{d.form.intro}</p>
+            <p className="lead" style={{ marginBottom: 10 }}>{d.form.intro}</p>
+            <ReplyNote text={d.look.replyPromise} className="contact-reply" />
             <EnquiryForm
               locale={locale} t={d.form} markets={d.markets}
               services={SERVICES.map((s) => ({ value: s.slug, label: d.services[s.slug].title }))}
@@ -47,7 +48,7 @@ export default async function Contact({ params }: P) {
               <h2 style={{ fontSize: "1.1rem", marginBottom: 14 }}>{c.direct}</h2>
               <ul className="channels">
                 {CONTACT.whatsapp.verified && (
-                  <li><ContactLink locale={locale} channel="whatsapp" href={whatsappHref(c.whatsappLabel)} external>
+                  <li><ContactLink locale={locale} channel="whatsapp" href={whatsappHref(d.look.waMessage)} external>
                     <IconChat size={20} /><span><span className="k">{c.whatsappLabel}</span><span className="v ltr num">{CONTACT.phone.display}</span></span>
                   </ContactLink></li>
                 )}

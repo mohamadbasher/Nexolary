@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -5,7 +6,8 @@ import { href, isLocale } from "@/lib/i18n";
 import { getDict } from "@/content";
 import { pageMetadata } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/ui/blocks";
-import { IconCheck, IconClose } from "@/ui/icons";
+import { IconArrow, IconCheck, IconClose } from "@/ui/icons";
+import { FOUNDER } from "@/content/team";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -30,6 +32,16 @@ export default async function About({ params }: P) {
             <p className="lead" style={{ color: "var(--ink)" }}>{a.p1}</p>
             <p className="lead">{a.p2}</p>
           </div>
+          {FOUNDER && (
+            <div className="card founder">
+              <Image src={FOUNDER.photo} alt={FOUNDER.name[locale]} width={180} height={180} />
+              <div>
+                <h2 style={{ fontSize: "1.6rem" }}>{FOUNDER.name[locale]}</h2>
+                <p className="role">{FOUNDER.role[locale]}</p>
+                <p className="bio">{FOUNDER.bio[locale]}</p>
+              </div>
+            </div>
+          )}
           <div className="grid grid-2">
             <div className="card">
               <h2 style={{ fontSize: "1.3rem", marginBottom: 16 }}>{a.doTitle}</h2>
@@ -42,10 +54,10 @@ export default async function About({ params }: P) {
           </div>
           <div>
             <h2 style={{ marginBottom: 24 }}>{a.rolesTitle}</h2>
-            <ol className="steps">{a.roles.map((r) => <li key={r.t}><h3>{r.t}</h3><p>{r.d}</p></li>)}</ol>
+            <ol className="role-grid">{a.roles.map((r, i) => <li key={r.t} className="card"><span className="rn num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{r.t}</h3><p>{r.d}</p></li>)}</ol>
           </div>
-          <p><Link href={href(locale, "/process")} className="link-arrow">{d.nav.process}</Link></p>
-          <CtaBand title={d.home.contactTitle} text={d.home.contactSub} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
+          <p><Link href={href(locale, "/process")} className="link-arrow">{d.nav.process} <IconArrow size={18} /></Link></p>
+          <CtaBand title={d.home.contactTitle} text={d.home.contactSub} note={d.look.replyPromise} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
         </div>
       </section>
     </>

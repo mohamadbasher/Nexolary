@@ -35,6 +35,8 @@ export const IconHandshake = (p: P) => (<svg {...base(p)}><path d="M3 12l4-4 5 3
 
 export const GROUP_ICONS = [IconLayers, IconApp, IconFlow, IconSpark, IconStore, IconPlug];
 export const TERM_ICONS = [IconUser, IconBook, IconPlug, IconDoc, IconHandshake];
+/** "What stays with you": accounts, documentation, training, support terms (home card and process page). */
+export const OWN_ICONS = [IconShield, IconDoc, IconUser, IconBook];
 export const IconCalendar = (p: P) => (<svg {...base(p)}><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>);
 export const IconTruck = (p: P) => (<svg {...base(p)}><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></svg>);
 export const IconUtensils = (p: P) => (<svg {...base(p)}><path d="M7 3v8M4.5 3v5a2.5 2.5 0 005 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17" /></svg>);
@@ -78,3 +80,4 @@ export const INDUSTRY_ICONS = {
   distributors: IconTruck, contractors: IconHardHat, restaurants: IconUtensils, retail: IconBag,
   appointments: IconCalendar, "growing-teams": IconTrend, founders: IconRocket,
 } as const;
+export const IconClock = (p: P) => (<svg {...base(p)}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>);

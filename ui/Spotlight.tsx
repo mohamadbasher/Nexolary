@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /** Elements that get a light following the mouse (see `.gcard` in site.css). */
-const SPOT = ".gcard, .fx-faq .faq details";
+const SPOT = ".gcard, .card, .faq details";
 
 /**
  * One pointer listener for the page: feeds the hovered glow card the pointer position

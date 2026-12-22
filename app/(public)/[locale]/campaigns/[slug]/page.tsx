@@ -6,7 +6,7 @@ import { getDict } from "@/content";
 import { CAMPAIGNS } from "@/content/campaigns";
 import { MARKETS } from "@/content/markets";
 import { pageMetadata } from "@/lib/seo";
-import { Faq } from "@/ui/blocks";
+import { Faq, HeroFx } from "@/ui/blocks";
 import { IconArrow, IconCheck } from "@/ui/icons";
 import DemoView from "@/features/demos/DemoView";
 
@@ -37,6 +37,7 @@ export default async function CampaignPage({ params }: P) {
   return (
     <>
       <section className="hero">
+        <HeroFx />
         <div className="container hero-grid">
           <div>
             <p className="chip chip-warn" style={{ marginBottom: 16 }} data-testid="campaign-badge">{d.campaign.badge} · {d.markets[c.market]}</p>

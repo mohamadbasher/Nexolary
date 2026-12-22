@@ -11,6 +11,7 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"]],
   use: { baseURL: REMOTE || `http://localhost:${PORT}`, trace: "off" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // The user agent says "HeadlessChrome" so test runs are never counted as visits (the events route ignores headless browsers).
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], userAgent: devices["Desktop Chrome"].userAgent.replace("Chrome/", "HeadlessChrome/") } }],
   webServer: REMOTE ? undefined : { command: `npx next dev -p ${PORT}`, url: `http://localhost:${PORT}/he`, reuseExistingServer: true, timeout: 180_000 },
 });

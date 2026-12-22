@@ -108,7 +108,7 @@ export default async function ServicePage({ params }: P) {
           </aside>
         </div>
         <div className="container" style={{ marginTop: 64 }}>
-          <CtaBand title={L.ctaTitle} text={L.ctaText} primary={{ label: d.cta.proposal, href: contact }} secondary={{ label: d.cta.allServices, href: href(locale, "/services") }} />
+          <CtaBand note={d.look.replyPromise} title={L.ctaTitle} text={L.ctaText} primary={{ label: d.cta.proposal, href: contact }} secondary={{ label: d.cta.allServices, href: href(locale, "/services") }} />
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />

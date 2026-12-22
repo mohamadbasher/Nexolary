@@ -40,3 +40,10 @@
 .adm-bars .b { height: 10px; border-radius: 5px; background: var(--foam); overflow: hidden; }
 .adm-bars .b span { display: block; height: 100%; background: var(--pine); }
 .adm-mono { font-family: ui-monospace, Consolas, monospace; direction: ltr; unicode-bidi: isolate; word-break: break-all; font-size: 0.85rem; }
+
+/* Insights: visit counters */
+.adm-sub { font-size: 1.15rem; margin-top: 8px; }
+.adm-kpis { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 12px 0 20px; }
+.adm-kpis .adm-card { gap: 4px; }
+.adm-kpis .k { color: var(--slate); font-size: 0.9rem; }
+.adm-kpis strong { font-size: 1.9rem; line-height: 1.1; }

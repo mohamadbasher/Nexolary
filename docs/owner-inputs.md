@@ -3,10 +3,12 @@
 1. Confirm contact email, phone and WhatsApp number shown on the site.
 2. Approve the proposed logo (or supply the final files).
 3. Native-speaker review of Arabic and Hebrew copy.
-4. Lawyer review of privacy / terms / accessibility drafts; name of an accessibility contact person.
+4. Lawyer review of privacy / terms / accessibility drafts; name of an accessibility contact person. **Changed 2026-12-22:** the privacy page now says anonymous usage counts are on by default with an opt-out (no cookies, IDs or IP; GPC/DNT respected) — ask the lawyer to confirm this wording.
 5. Which markets accept enquiries (now: IL, AE, other open; SA, BH, KW, QA, OM closed).
 6. Real portfolio items (with client permission) — the site currently shows samples only and says so.
 7. Company registration details for the footer / legal pages, if wanted.
 8. Approval + accounts for: managed Postgres, Resend (or other mail), Vercel cron.
 9. Who gets staff access, and with which role (owner / sales / editor / analyst).
 10. Whether to run ads; if so, which campaign pages and which consent wording.
+11. Founder section on About: a photo, name, role and 2–3 sentences in Hebrew, Arabic and English (fills `content/team.ts`; hidden until then).
+12. Confirm the reply promise “we reply within one business day” can be kept.

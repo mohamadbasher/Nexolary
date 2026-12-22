@@ -8,6 +8,10 @@ import { GROUP_ORDER, INDUSTRIES, serviceById } from "@/content/catalog";
 import { SITE_URL, jsonLd } from "@/lib/seo";
 import Header, { type MegaMenu } from "@/ui/Header";
 import Footer from "@/ui/Footer";
+import Measure from "@/ui/Measure";
+import SpotlightRoot from "@/ui/Spotlight";
+import WhatsAppFloat from "@/ui/WhatsAppFloat";
+import { CONTACT, whatsappHref } from "@/content/contact";
 
 const inter = Inter({ subsets: ["latin"], variable: "--nf-en", display: "swap" });
 const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], variable: "--nf-ar", display: "swap", preload: false });
@@ -61,6 +65,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Header locale={locale} nav={d.nav} cta={d.cta} menu={menu} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={locale} d={d} />
+        {CONTACT.whatsapp.verified && <WhatsAppFloat locale={locale} href={whatsappHref(d.look.waMessage)} label={d.look.waFloat} />}
+        <SpotlightRoot />
+        <Measure />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(org) }} />
       </body>
     </html>

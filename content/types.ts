@@ -73,6 +73,13 @@ export type Dict = {
     whyEyebrow: string; whyTitle: [string, string];
     techEyebrow: string; techTitle: [string, string];
     faqTitle: [string, string]; faqSub: string;
+    replyPromise: string; waFloat: string; waMessage: string; yours: string;
+    /** Text inside the hero's sample screen (laptop + phone illustration). */
+    mock: {
+      label: string; sample: string; app: string; kpis: [string, string, string]; chart: string;
+      rows: [string, string, string]; status: [string, string, string];
+      table: string; items: [string, string]; send: string; toast: string;
+    };
   };
   hero: {
     po: string; title: string; item: string; available: string; requested: string;

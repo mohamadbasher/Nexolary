@@ -50,7 +50,7 @@ export default async function ServicesIndex({ params }: P) {
               </section>
             );
           })}
-          <CtaBand title={d.service.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
+          <CtaBand note={d.look.replyPromise} title={d.service.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
         </div>
       </section>
     </>

@@ -86,7 +86,7 @@ export default async function IndustryPage({ params }: P) {
           </aside>
         </div>
         <div className="container" style={{ marginTop: 64 }}>
-          <CtaBand title={L.ctaTitle} primary={{ label: d.cta.discussWorkflow, href: contact }} secondary={{ label: d.cta.allIndustries, href: href(locale, "/industries") }} />
+          <CtaBand note={d.look.replyPromise} title={L.ctaTitle} primary={{ label: d.cta.discussWorkflow, href: contact }} secondary={{ label: d.cta.allIndustries, href: href(locale, "/industries") }} />
         </div>
       </section>
     </>

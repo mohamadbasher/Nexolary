@@ -82,6 +82,16 @@ const en: Dict = {
     whyEyebrow: "Why Nexolary", whyTitle: ["Clear terms", "before we start"],
     techEyebrow: "Our toolbox", techTitle: ["Technologies", "we build with"],
     faqTitle: ["Questions", "we hear often"], faqSub: "Didn't find your answer? Ask us directly.",
+    replyPromise: "We reply within one business day.",
+    waFloat: "Chat with us on WhatsApp",
+    waMessage: "Hi Nexolary, I came from your website and would like to talk about a project.",
+    yours: "In your name",
+    mock: {
+      label: "Sample screen of an orders and stock system", sample: "Sample screen", app: "Orders & stock",
+      kpis: ["Orders today", "Awaiting approval", "Low stock"], chart: "Orders this week",
+      rows: ["Branch order #1042", "Supplier delivery #318", "Table 7 · kitchen"], status: ["Approved", "Pending", "Ready"],
+      table: "Table 7", items: ["Green salad", "Lentil soup"], send: "Send to kitchen", toast: "New order · Table 7",
+    },
   },
   hero: {
     po: "PO / 019", title: "Repeat a previous order", item: "Item", available: "Available", requested: "Requested",
@@ -716,8 +726,8 @@ const en: Dict = {
   },
   consent: {
     title: "Privacy settings",
-    text: "We use only what is needed to run the site. Anonymous usage statistics help us improve the demos; they stay off unless you turn them on.",
-    analytics: "Anonymous usage statistics", analyticsHint: "Counts which pages and demos are used. No names, contact details or messages.",
+    text: "We use only what is needed to run the site, plus anonymous visit counts that help us improve it: no cookies, no names, no IP addresses. You can turn the counting off here.",
+    analytics: "Anonymous visit counts", analyticsHint: "Counts which pages, sections and contact buttons are used. No cookies, names, contact details, messages or IP addresses. On by default; browsers that send a Do Not Track or Global Privacy Control signal are never counted.",
     save: "Save", saved: "Saved",
   },
   legal: {
@@ -728,7 +738,7 @@ const en: Dict = {
         { h: "Who we are", p: "This website is operated by Nexolary. Contact us about privacy at info@nexolary.com. The registered operating entity will be added after review." },
         { h: "What we collect", p: "When you send an enquiry we collect the details you enter: your name, market, the service you chose, your preferred channel and its contact detail, and anything you write. We also keep a technical record needed to protect the form from abuse, stored as a one-way code rather than your address." },
         { h: "Why we use it", p: "To reply to your enquiry and prepare a proposal if you ask for one. We send marketing updates only if you tick the separate, optional box, and only through the channel you chose." },
-        { h: "Usage statistics", p: "Anonymous usage statistics are off unless you turn them on in Privacy settings. They never include names, contact details or messages." },
+        { h: "Usage statistics", p: "We count visits anonymously: which pages and home-page sections are viewed, which contact buttons are clicked, the device type (phone, tablet or desktop) and the kind of site a visitor came from (for example a search engine or a social network). No cookies are used, and no names, contact details, messages or IP addresses are stored. You can turn counting off in Privacy settings, and browsers that send a Do Not Track or Global Privacy Control signal are never counted." },
         { h: "Who processes it", p: "Our hosting and email providers process data on our behalf. The final list of processors and where data is stored will be published after review." },
         { h: "How long we keep it", p: "We keep enquiry details only as long as needed to handle the request and any resulting agreement. Retention periods per category are being finalised." },
         { h: "Your rights", p: "You can ask to see, correct or delete your details, or withdraw marketing permission, by writing to info@nexolary.com." },
