@@ -11,7 +11,13 @@ Every change to the Nexolary site, newest first.
 
 ---
 
-## 2026-12-22 — Getting ready to go live (not live yet)
+## 2026-12-22 — LIVE: new site on nexolary.com
+- **Changed:** nexolary.com now serves the new site (v2) in Hebrew, Arabic and English. Deployed with `vercel --prod`; checked: pages answer 200, the admin login page opens, the daily job refuses calls without its secret.
+- **Added:** production database (Neon, Frankfurt, project Nexolary), set as `DATABASE_URL` in Vercel; tables created; owner login `info@nexolary.com` created (one-time password, to be changed on first sign-in, with two-step sign-in turned on).
+- **Changed:** GitHub `main` now holds v2. The old site’s README commit stays in history; the old code is tag `v1-legacy`.
+- **Still open:** lawyer review of the legal pages (they show a draft notice), enquiry emails are off (enquiries appear in the admin), founder details for About, a test enquiry from the live site.
+
+## 2026-12-22 — Getting ready to go live
 - **Added:** production settings in Vercel: sign-in secret, scheduled-job secret, privacy salt, site address `https://nexolary.com`, owner email `info@nexolary.com`. The secrets were generated on the PC and never shown.
 - **Added:** `vercel.json`: a daily job at 03:00 UTC (outbox and deleting visit counts older than 400 days), and server code in Frankfurt (`fra1`), closest to Israel.
 - **Changed:** `.vercelignore` now keeps the local database, local staff logins and env files from ever being uploaded. The old file from v1 did not exclude them.
