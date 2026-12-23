@@ -1164,6 +1164,13 @@ dialog.modal p { color: var(--muted); }
 .jump-pills a:hover, .jump-pills a:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 26px -12px rgb(33 212 253 / 70%); }
 .jump-pills svg { color: var(--brand-2); flex: none; }
 .svc-group { overflow: clip; }
+/* The page title's violet→cyan line, repeated between the service groups and above the closing contact box.
+   It replaces the grey band borders here, so the two don't sit next to each other. */
+.svc-group + .svc-group::before, .svc-group + .fx-cta::before {
+  content: ""; position: absolute; top: 0; inset-inline: 8%; height: 1px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(124 92 255 / 60%), rgb(33 212 253 / 55%), transparent);
+}
+.svc-group.section-white { border-block: 0; }
 .svc-group .fx-dots { -webkit-mask-image: radial-gradient(ellipse 55% 70% at 15% 40%, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 55% 70% at 15% 40%, #000 10%, transparent 75%); }
 [dir="rtl"] .svc-group .fx-dots { -webkit-mask-image: radial-gradient(ellipse 55% 70% at 85% 40%, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 55% 70% at 85% 40%, #000 10%, transparent 75%); }
 .ambient.sg { width: 620px; height: 620px; top: calc(50% - 310px); inset-inline-start: -320px; background: radial-gradient(closest-side, rgb(124 92 255 / 17%), transparent); }

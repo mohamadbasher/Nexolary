@@ -11,6 +11,11 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-23 — Coloured lines between the service groups (not live yet)
+- **Added:** on the services page, the same thin violet→cyan line that sits under the page title now also separates each service group and the closing contact box. It replaces the faint grey borders there, so they don't double up. The first group has no extra line because the title's line is right above it.
+- **Checked:** desktop and phone screenshots (English and Arabic), header and site browser tests, and the 210-check layout sweep all pass.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-23 — Language review: grammar and wording in all three languages (not live yet)
 Based on the owner's review file (Arabic, Hebrew, English; 42 pages each). All ten decisions in it were approved by the owner.
 - **Changed (counts):** numbers now take the right singular, dual or plural form in each language:
