@@ -247,7 +247,7 @@ export default function Header({ locale, nav, cta, menu }: Props) {
   /** clickOpensPage: a mouse click goes to the section page (the hover already opens the menu). Touch and keyboard still toggle the menu; its footer links to the same page. */
   const megas: { id: MenuId; label: string; path: string; panel: React.ReactNode; wide: boolean; clickOpensPage: boolean }[] = [
     { id: "services", label: nav.services, path: "/services", panel: servicesPanel, wide: true, clickOpensPage: true },
-    { id: "industries", label: nav.industries, path: "/industries", panel: industriesPanel, wide: false, clickOpensPage: false },
+    { id: "industries", label: nav.industries, path: "/industries", panel: industriesPanel, wide: false, clickOpensPage: true },
   ];
   const plain = (path: string, label: string, current: boolean) => (
     <li>

@@ -31,11 +31,11 @@ test.describe("mega menus (desktop)", () => {
     await expect(panel(page, 0)).toBeHidden();
   });
 
-  test("click opens industries (7 + all), only one menu at a time, outside click closes", async ({ page }) => {
+  test("hover opens industries (7 + all), only one menu at a time, outside click closes", async ({ page }) => {
     await desktop(page, "/he");
     await page.getByRole("button", { name: "שירותים" }).hover();
     await expect(panel(page, 0)).toBeVisible();
-    await page.getByRole("button", { name: "לפי ענף" }).click();
+    await page.getByRole("button", { name: "לפי ענף" }).hover();
     await expect(panel(page, 1)).toBeVisible();
     await expect(panel(page, 0)).toBeHidden();
     await expect(panel(page, 1).locator("a")).toHaveCount(8);
@@ -67,7 +67,7 @@ test.describe("mega menus (desktop)", () => {
       await page.goto("/he");
       await ready(page);
       for (const [i, name] of [[0, "שירותים"], [1, "לפי ענף"]] as const) {
-        await page.getByRole("button", { name }).click();
+        await page.getByRole("button", { name }).hover();
         await page.waitForTimeout(350);
         const box = (await panel(page, i).boundingBox())!;
         expect(box.x, `${w} ${name}`).toBeGreaterThanOrEqual(0);
@@ -129,6 +129,19 @@ test("a mouse click on Services opens the all-services page; the menu still open
   await expect(page.locator(".svc-group")).toHaveCount(6);
   await expect(page.locator(".svc-card")).toHaveCount(17);
   await expect(page.getByRole("button", { name: "Services" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("a mouse click on Industries opens the all-industries page; the menu still opens on hover", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/ar/about");
+  await page.locator(".site-header[data-scrolled]").waitFor();
+  const trigger = page.getByRole("button", { name: "حسب المجال" });
+  await trigger.hover();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(panel(page, 1).locator("a")).toHaveCount(8);
+  await trigger.click();
+  await expect(page).toHaveURL(/\/ar\/industries$/);
+  await expect(page.getByRole("button", { name: "حسب المجال" })).toHaveAttribute("aria-expanded", "false");
 });
 
 test("hero: new headline and a single call to action", async ({ page }) => {

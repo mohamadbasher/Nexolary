@@ -11,6 +11,12 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-23 — Industries menu click opens the industries page (not live yet)
+- **Changed:** clicking “Industries” in the header with the mouse now opens the all-industries page (`/industries`), the same as Services. Hovering still opens the menu. On touch screens and with the keyboard, the menu still opens as before, and its “all industries” link goes to the same page.
+- **Changed:** the header tests now open the Industries menu by hover. **Added:** a browser test for the click (Arabic).
+- **Checked:** all 58 browser tests pass; the header highlight lands on Industries after the click.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-23 — Coloured lines between the service groups (not live yet)
 - **Added:** on the services page, the same thin violet→cyan line that sits under the page title now also separates each service group and the closing contact box. It replaces the faint grey borders there, so they don't double up. The first group has no extra line because the title's line is right above it.
 - **Checked:** desktop and phone screenshots (English and Arabic), header and site browser tests, and the 210-check layout sweep all pass.
