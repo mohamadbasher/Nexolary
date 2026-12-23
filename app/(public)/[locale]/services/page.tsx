@@ -6,7 +6,7 @@ import { getDict } from "@/content";
 import { GROUP_ORDER, serviceById } from "@/content/catalog";
 import { pageMetadata } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/ui/blocks";
-import { GROUP_ICONS, IconArrow } from "@/ui/icons";
+import { GROUP_ICONS, IconArrow, SERVICE_ICONS } from "@/ui/icons";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -21,36 +21,67 @@ export default async function ServicesIndex({ params }: P) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const d = getDict(locale);
+  const L = d.look;
   return (
     <>
-      <PageHero locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.servicesPage.title }]} title={d.servicesPage.title} lead={d.servicesPage.intro} />
-      <section className="section">
-        <div className="container stack" style={{ display: "grid", gap: 48 }}>
-          {GROUP_ORDER.map((ids, gi) => {
-            const Icon = GROUP_ICONS[gi];
-            return (
-              <section key={gi} aria-labelledby={`g${gi}`}>
-                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
-                  <span className="icon-tile" style={{ marginBottom: 0 }}><Icon size={22} /></span>
-                  <h2 id={`g${gi}`} style={{ fontSize: "1.5rem" }}>{d.groups[gi]}</h2>
+      <PageHero
+        locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.servicesPage.title }]} title={d.servicesPage.title} lead={d.servicesPage.intro}
+        actions={
+          <ul className="jump-pills" aria-label={d.servicesPage.title}>
+            {GROUP_ORDER.map((_, gi) => {
+              const Icon = GROUP_ICONS[gi];
+              return <li key={gi}><a href={`#g${gi}`}><Icon size={17} />{d.groups[gi]}</a></li>;
+            })}
+          </ul>
+        }
+      />
+      {GROUP_ORDER.map((ids, gi) => {
+        const Icon = GROUP_ICONS[gi];
+        return (
+          <section
+            key={gi} id={`g${gi}`} aria-labelledby={`g${gi}-h`}
+            className={`section svc-group fx-sec${gi % 2 ? " section-white" : ""}`} data-side={gi % 2 ? "end" : "start"}
+          >
+            <div className="section-fx" aria-hidden="true">
+              <span className="fx-dots" />
+              <span className="ambient sg" />
+            </div>
+            <div className="container svc-group-grid">
+              <header className="svc-group-head">
+                <div className="sg-top">
+                  <span className="icon-tile big"><Icon size={26} /></span>
+                  <span className="gi num" aria-hidden="true">0{gi + 1}</span>
                 </div>
-                <div className="grid grid-3">
-                  {ids.map((id) => {
-                    const s = serviceById(id)!;
-                    const c = d.services[s.slug];
-                    return (
-                      <Link key={id} href={href(locale, `/services/${s.slug}`)} className="card card-link">
-                        <h3>{c.title}</h3>
-                        <p>{c.intro}</p>
-                        <p style={{ marginTop: 12 }}><span className="link-arrow">{d.cta.learnMore} <IconArrow size={18} /></span></p>
+                <h2 id={`g${gi}-h`}>{d.groups[gi]}</h2>
+                <p>{L.groupDesc[gi]}</p>
+              </header>
+              <ul className="svc-cards">
+                {ids.map((id) => {
+                  const s = serviceById(id)!;
+                  const c = d.services[s.slug];
+                  const SIcon = SERVICE_ICONS[s.slug];
+                  return (
+                    <li key={id} className="reveal">
+                      <Link href={href(locale, `/services/${s.slug}`)} className="gcard svc-card">
+                        <span className="icon-tile"><SIcon size={22} /></span>
+                        <span className="sc-body">
+                          <h3>{c.title}</h3>
+                          <p>{c.intro}</p>
+                          <span className="link-arrow">{d.cta.learnMore} <IconArrow size={18} /></span>
+                        </span>
                       </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
-          <CtaBand note={d.look.replyPromise} title={d.service.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
+      <section className="section fx-sec fx-cta">
+        <div className="section-fx" aria-hidden="true"><span className="ambient c1" /></div>
+        <div className="container">
+          <CtaBand note={L.replyPromise} title={d.service.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
         </div>
       </section>
     </>

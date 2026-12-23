@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { LOCALE_COOKIE, LOCALE_NAMES, href, switchLocalePath, type Locale } from "@/lib/i18n";
 import { carryQuery } from "@/lib/market-client";
@@ -31,6 +31,7 @@ const CLOSE_DELAY = 220;
 
 export default function Header({ locale, nav, cta, menu }: Props) {
   const pathname = usePathname() || `/${locale}`;
+  const router = useRouter();
   const uid = useId();
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -243,9 +244,10 @@ export default function Header({ locale, nav, cta, menu }: Props) {
       </ul>
     </div>
   );
-  const megas: { id: MenuId; label: string; path: string; panel: React.ReactNode; wide: boolean }[] = [
-    { id: "services", label: nav.services, path: "/services", panel: servicesPanel, wide: true },
-    { id: "industries", label: nav.industries, path: "/industries", panel: industriesPanel, wide: false },
+  /** clickOpensPage: a mouse click goes to the section page (the hover already opens the menu). Touch and keyboard still toggle the menu; its footer links to the same page. */
+  const megas: { id: MenuId; label: string; path: string; panel: React.ReactNode; wide: boolean; clickOpensPage: boolean }[] = [
+    { id: "services", label: nav.services, path: "/services", panel: servicesPanel, wide: true, clickOpensPage: true },
+    { id: "industries", label: nav.industries, path: "/industries", panel: industriesPanel, wide: false, clickOpensPage: false },
   ];
   const plain = (path: string, label: string, current: boolean) => (
     <li>
@@ -280,7 +282,10 @@ export default function Header({ locale, nav, cta, menu }: Props) {
                     onPointerEnter={(e) => { hoverOpen(m.id)(e); moveGlider(e.currentTarget); }}
                     onPointerLeave={hoverClose}
                     onFocus={(e) => moveGlider(e.currentTarget)}
-                    onClick={(e) => toggle(m.id, e.timeStamp)}
+                    onClick={(e) => {
+                      if (m.clickOpensPage && (e.nativeEvent as PointerEvent).pointerType === "mouse") { clearTimer(); setOpen(null); router.push(href(locale, m.path)); return; }
+                      toggle(m.id, e.timeStamp);
+                    }}
                   >
                     {m.label}
                     <IconChevronDown size={15} className="chev" />

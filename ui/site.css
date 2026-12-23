@@ -1149,3 +1149,61 @@ dialog.modal p { color: var(--muted); }
 .rail-hint { display: none; }
 @media (max-width: 639px) { .rail-hint { display: block; text-align: center; color: var(--dim); font-size: 0.82rem; margin-top: 6px; } }
 .contact-reply { margin-bottom: 20px; }
+
+/* ---------- Services page: jump pills, then one band per group (title on one side, cards on the other) ---------- */
+.jump-pills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.jump-pills a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: var(--r-pill); font-size: 0.9rem; font-weight: 700;
+  color: var(--text); text-decoration: none; border: 1px solid transparent;
+  background:
+    linear-gradient(120deg, rgb(124 92 255 / 14%), rgb(33 212 253 / 8%)) padding-box,
+    linear-gradient(#0f0f22, #0f0f22) padding-box,
+    linear-gradient(120deg, rgb(139 108 255 / 60%), rgb(33 212 253 / 50%)) border-box;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+.jump-pills a:hover, .jump-pills a:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 26px -12px rgb(33 212 253 / 70%); }
+.jump-pills svg { color: var(--brand-2); flex: none; }
+.svc-group { overflow: clip; }
+.svc-group .fx-dots { -webkit-mask-image: radial-gradient(ellipse 55% 70% at 15% 40%, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 55% 70% at 15% 40%, #000 10%, transparent 75%); }
+[dir="rtl"] .svc-group .fx-dots { -webkit-mask-image: radial-gradient(ellipse 55% 70% at 85% 40%, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 55% 70% at 85% 40%, #000 10%, transparent 75%); }
+.ambient.sg { width: 620px; height: 620px; top: calc(50% - 310px); inset-inline-start: -320px; background: radial-gradient(closest-side, rgb(124 92 255 / 17%), transparent); }
+.svc-group[data-side="end"] .ambient.sg { inset-inline-start: auto; inset-inline-end: -320px; background: radial-gradient(closest-side, rgb(33 212 253 / 13%), transparent); }
+.svc-group-grid { display: grid; gap: var(--s6); align-items: start; }
+@media (min-width: 1024px) {
+  .svc-group-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 56px; }
+  .svc-group-head { position: sticky; top: calc(var(--header-h) + 32px); }
+}
+.sg-top { display: flex; align-items: center; gap: 12px; margin-bottom: var(--s4); }
+.sg-top .icon-tile { margin: 0; }
+.sg-top .gi {
+  font-weight: 800; font-size: 0.76rem; letter-spacing: 0.06em; line-height: 1;
+  color: var(--brand-2); padding: 6px 10px; border-radius: var(--r-pill); background: rgb(33 212 253 / 8%); border: 1px solid rgb(33 212 253 / 22%);
+}
+.svc-group-head h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); }
+.svc-group-head p { margin-top: var(--s3); color: var(--muted); max-width: 42ch; }
+.svc-cards { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) {
+  .svc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.svc-cards > li { display: flex; }
+.svc-card { display: flex; flex-direction: column; gap: 14px; width: 100%; padding: 24px; border-radius: var(--r-lg); color: inherit; text-decoration: none; }
+.svc-card .icon-tile { margin: 0; }
+.sc-body { display: flex; flex: 1; flex-direction: column; gap: 8px; }
+.sc-body h3 { margin: 0; font-size: 1.15rem; }
+.sc-body p { color: var(--muted); font-size: 0.95rem; }
+.sc-body .link-arrow { margin-top: auto; padding-top: 6px; }
+.svc-card:hover .link-arrow svg { transform: translateX(3px); }
+[dir="rtl"] .svc-card:hover .link-arrow svg { transform: scaleX(-1) translateX(3px); }
+:is(.svc-cards) > li:nth-child(3n + 2) > .gcard { --tint: 72 110 255; }
+:is(.svc-cards) > li:nth-child(3n) > .gcard { --tint: 33 212 253; }
+@media (max-width: 639px) {
+  .jump-pills a { padding: 7px 12px; font-size: 0.84rem; }
+  .svc-group-head p { max-width: none; }
+  .svc-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 4px 14px; padding: 18px; }
+  .svc-card .icon-tile { width: 42px; height: 42px; border-radius: 12px; }
+  .sc-body { display: contents; }
+  .sc-body h3 { align-self: center; }
+  .sc-body p, .sc-body .link-arrow { grid-column: 1 / -1; }
+}
+@media (forced-colors: active) { .jump-pills a { border-color: ButtonText; } }

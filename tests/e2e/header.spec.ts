@@ -33,7 +33,7 @@ test.describe("mega menus (desktop)", () => {
 
   test("click opens industries (7 + all), only one menu at a time, outside click closes", async ({ page }) => {
     await desktop(page, "/he");
-    await page.getByRole("button", { name: "שירותים" }).click();
+    await page.getByRole("button", { name: "שירותים" }).hover();
     await expect(panel(page, 0)).toBeVisible();
     await page.getByRole("button", { name: "לפי ענף" }).click();
     await expect(panel(page, 1)).toBeVisible();
@@ -114,6 +114,21 @@ test("header turns to glass after scrolling", async ({ page }) => {
   await expect(header).toHaveAttribute("data-scrolled", "false");
   await page.mouse.wheel(0, 600);
   await expect(header).toHaveAttribute("data-scrolled", "true");
+});
+
+test("a mouse click on Services opens the all-services page; the menu still opens on hover", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/en/about");
+  await page.locator(".site-header[data-scrolled]").waitFor();
+  const trigger = page.getByRole("button", { name: "Services" });
+  await trigger.hover();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await trigger.click();
+  await expect(page).toHaveURL(/\/en\/services$/);
+  await expect(page.locator("h1")).toHaveText(/Services/);
+  await expect(page.locator(".svc-group")).toHaveCount(6);
+  await expect(page.locator(".svc-card")).toHaveCount(17);
+  await expect(page.getByRole("button", { name: "Services" })).toHaveAttribute("aria-expanded", "false");
 });
 
 test("hero: new headline and a single call to action", async ({ page }) => {

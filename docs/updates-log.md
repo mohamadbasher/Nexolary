@@ -11,6 +11,15 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-23 — Services menu click + new services page (not live yet)
+- **Changed:** clicking “Services” in the header with the mouse now opens the all-services page. Hovering still opens the menu. On touch screens and with the keyboard, the menu still opens as before, and its “all services” link goes to the same page.
+- **Changed:** the services page (`/services`) now follows the home design:
+  - A row of jump buttons under the title, one per group.
+  - One band per group, with the group title and description on one side and glowing service cards on the other.
+  - Each service has its own icon, a short text and “details”. Soft lights alternate between the bands; phones get compact cards.
+- **Added:** a browser test for the click behaviour and the page layout; the existing menu test now opens Services by hover.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner’s yes.
+
 ## 2026-12-22 — LIVE: new site on nexolary.com
 - **Changed:** nexolary.com now serves the new site (v2) in Hebrew, Arabic and English. Deployed with `vercel --prod`; checked: pages answer 200, the admin login page opens, the daily job refuses calls without its secret.
 - **Added:** production database (Neon, Frankfurt, project Nexolary), set as `DATABASE_URL` in Vercel; tables created; owner login `info@nexolary.com` created (one-time password, to be changed on first sign-in, with two-step sign-in turned on).
