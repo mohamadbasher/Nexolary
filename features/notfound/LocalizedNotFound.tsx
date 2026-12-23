@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-type Copy = { title: string; text: string; home: string; services: string; demos: string };
+type Copy = { title: string; text: string; home: string; services: string; demos?: string };
 
 /** Picks the language from the URL (/ar, /he, /en; anything else is Hebrew like the site default). */
 export default function LocalizedNotFound({ copy }: { copy: Record<"ar" | "he" | "en", Copy> }) {
@@ -26,7 +26,7 @@ export default function LocalizedNotFound({ copy }: { copy: Record<"ar" | "he" |
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
           <Link href={`/${loc}`} className="btn btn-pine">{c.home}</Link>
           <Link href={`/${loc}/services`} className="btn btn-outline">{c.services}</Link>
-          <Link href={`/${loc}/demos`} className="btn btn-outline">{c.demos}</Link>
+          {c.demos && <Link href={`/${loc}/demos`} className="btn btn-outline">{c.demos}</Link>}
         </div>
       </div>
     </section>

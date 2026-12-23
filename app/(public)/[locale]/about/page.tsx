@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { pageMetadata } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/ui/blocks";
@@ -57,7 +58,7 @@ export default async function About({ params }: P) {
             <ol className="role-grid">{a.roles.map((r, i) => <li key={r.t} className="card"><span className="rn num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{r.t}</h3><p>{r.d}</p></li>)}</ol>
           </div>
           <p><Link href={href(locale, "/process")} className="link-arrow">{d.nav.process} <IconArrow size={18} /></Link></p>
-          <CtaBand title={d.home.contactTitle} text={d.home.contactSub} note={d.look.replyPromise} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
+          <CtaBand title={d.home.contactTitle} text={d.home.contactSub} note={d.look.replyPromise} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={DEMOS_VISIBLE ? { label: d.cta.tryDemo, href: href(locale, "/demos") } : undefined} />
         </div>
       </section>
     </>

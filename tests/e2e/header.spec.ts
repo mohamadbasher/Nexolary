@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { DEMOS_VISIBLE } from "../../lib/features";
 
 /** Desktop header: mega menus, language switcher, sticky glass. Mobile: accordion drawer. */
 /** The header sets data-scrolled once React has hydrated it: wait for that before interacting. */
@@ -155,7 +156,8 @@ test("industries page: one band per industry, in the services-page style", async
   await expect(first.locator(".ix-steps li")).toHaveCount(4);
   await expect(first.locator(".svc-chips a")).toHaveCount(4);
   await expect(first.getByRole("link", { name: "Learn more" })).toHaveAttribute("href", "/en/industries/distributors");
-  await expect(first.getByRole("link", { name: "Try the workflow" })).toHaveAttribute("href", "/en/demos/b2b");
+  if (DEMOS_VISIBLE) await expect(first.getByRole("link", { name: "Try the workflow" })).toHaveAttribute("href", "/en/demos/b2b");
+  else await expect(first.getByRole("link", { name: "Try the workflow" })).toHaveCount(0);
   // The coloured line sits between bands (and above the closing box), not above the first band.
   const lines = await page.locator("section.svc-group, section.fx-cta").evaluateAll((els) => els.map((s) => getComputedStyle(s, "::before").content !== "none"));
   expect(lines).toEqual([false, true, true, true, true, true, true, true]);

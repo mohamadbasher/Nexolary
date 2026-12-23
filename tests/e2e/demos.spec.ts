@@ -1,4 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
+import { DEMOS_VISIBLE } from "../../lib/features";
+
+// Paused while the demos are hidden; they run again when DEMOS_VISIBLE is true.
+test.skip(!DEMOS_VISIBLE, "The demos are hidden (lib/features.ts).");
 
 const status = (p: Page) => p.getByTestId("demo-status");
 

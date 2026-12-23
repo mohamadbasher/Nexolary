@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LOCALES, href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { INDUSTRIES, industryBySlug, isIndustrySlug } from "@/content/catalog";
 import { pageMetadata } from "@/lib/seo";
@@ -37,8 +38,8 @@ export default async function IndustryPage({ params }: P) {
         crumbs={[{ label: d.nav.home, path: "" }, { label: d.nav.industries, path: "/industries" }, { label: c.title }]}
         eyebrow={c.title} title={c.h1} lead={c.intro}
         actions={<>
-          <Link href={href(locale, `/demos/${i.demo}`)} className="btn btn-mint">{L.demo} <IconArrow className="arrow" size={18} /></Link>
-          <Link href={contact} className="btn btn-ghost-dark">{d.cta.discussWorkflow}</Link>
+          {DEMOS_VISIBLE && <Link href={href(locale, `/demos/${i.demo}`)} className="btn btn-mint">{L.demo} <IconArrow className="arrow" size={18} /></Link>}
+          <Link href={contact} className={`btn ${DEMOS_VISIBLE ? "btn-ghost-dark" : "btn-mint"}`}>{d.cta.discussWorkflow}{!DEMOS_VISIBLE && <IconArrow className="arrow" size={18} />}</Link>
         </>}
       />
       <section className="section">
@@ -69,12 +70,14 @@ export default async function IndustryPage({ params }: P) {
             </div>
           </div>
           <aside className="aside-sticky">
-            <div className="card">
-              <p className="eyebrow">{L.demo}</p>
-              <h3>{d.demos[i.demo].title}</h3>
-              <p>{d.demos[i.demo].summary}</p>
-              <Link href={href(locale, `/demos/${i.demo}`)} className="btn btn-pine btn-block" style={{ marginTop: 16 }}>{d.cta.openDemo}</Link>
-            </div>
+            {DEMOS_VISIBLE && (
+              <div className="card">
+                <p className="eyebrow">{L.demo}</p>
+                <h3>{d.demos[i.demo].title}</h3>
+                <p>{d.demos[i.demo].summary}</p>
+                <Link href={href(locale, `/demos/${i.demo}`)} className="btn btn-pine btn-block" style={{ marginTop: 16 }}>{d.cta.openDemo}</Link>
+              </div>
+            )}
             <div className="card">
               <h3 style={{ fontSize: "1rem" }}>{L.services}</h3>
               <ul className="svc-list" style={{ marginTop: 8 }}>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { GROUP_ORDER, serviceById } from "@/content/catalog";
 import { pageMetadata } from "@/lib/seo";
@@ -81,7 +82,7 @@ export default async function ServicesIndex({ params }: P) {
       <section className="section fx-sec fx-cta">
         <div className="section-fx" aria-hidden="true"><span className="ambient c1" /></div>
         <div className="container">
-          <CtaBand note={L.replyPromise} title={d.service.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
+          <CtaBand note={L.replyPromise} title={d.service.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={DEMOS_VISIBLE ? { label: d.cta.tryDemo, href: href(locale, "/demos") } : undefined} />
         </div>
       </section>
     </>

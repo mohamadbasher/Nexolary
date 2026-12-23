@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { CAMPAIGNS } from "@/content/campaigns";
 import { MARKETS } from "@/content/markets";
@@ -46,7 +47,7 @@ export default async function CampaignPage({ params }: P) {
             <div className="hero-actions">
               {open ? <Link href={contact} className="btn btn-mint">{d.cta.discussWorkflow} <IconArrow className="arrow" size={18} /></Link>
                 : <p className="notice warn" style={{ maxWidth: 520 }}>{d.form.marketClosed}</p>}
-              <a href="#try" className="btn btn-ghost-dark">{d.cta.tryDemo}</a>
+              {DEMOS_VISIBLE && <a href="#try" className="btn btn-ghost-dark">{d.cta.tryDemo}</a>}
             </div>
           </div>
           <div className="card" style={{ color: "var(--ink)" }}>
@@ -61,7 +62,7 @@ export default async function CampaignPage({ params }: P) {
             <div className="before"><h3>{d.service.before}</h3><p>{svc.before}</p></div>
             <div className="after"><h3>{d.service.after}</h3><p>{svc.after}</p></div>
           </div>
-          <DemoView id={c.demo} locale={locale} t={d.demo} cta={d.cta.discussWorkflow} service={c.service} />
+          {DEMOS_VISIBLE && <DemoView id={c.demo} locale={locale} t={d.demo} cta={d.cta.discussWorkflow} service={c.service} />}
           <div>
             <h2 style={{ marginBottom: 16 }}>{d.campaign.objections}</h2>
             <Faq items={[...svc.faqs, ...ind.faqs]} />

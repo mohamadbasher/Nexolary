@@ -11,6 +11,29 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-23 — Demos hidden while they are reworked (not live yet)
+The owner asked to hide the demos until the work on them is finished. One switch controls everything: `DEMOS_VISIBLE` in `lib/features.ts` (now `false`).
+- **Removed while hidden:**
+  - The “Demos” link in the header, the phone menu and the footer.
+  - Every “Try a demo”, “Try the workflow”, “Open the demo” and “All demos” button: service pages, industry pages, the industries and services pages, About, campaign previews and the 404 pages.
+  - The “Related demo” box on service and industry pages.
+  - The home FAQ question “Are the demos real products?”.
+  - The demo on campaign previews.
+- **The /demos pages** answer “page not found” (404) and are left out of the sitemap (99 pages instead of 126).
+- **Changed (text that pointed to the demos), all three languages:**
+  - Industries page intro: “…Each one shows how the work runs and the services that usually fit.” (was “…links to a demo and…”).
+  - The closed-market notice no longer says “try the demos”.
+- **On industry pages,** “Discuss this workflow” is now the main button.
+- **Kept:** all demo code, texts and their unit tests. The legal pages (privacy, accessibility) still mention the demos; their wording is left for the lawyer review.
+- **Tests:**
+  - **Added:** a browser test proving the demos are fully hidden: the pages give 404, no links or buttons remain, nothing in the sitemap, header, phone menu or FAQ.
+  - **Paused:** the 11 browser tests that open the demos; they run again when the switch is turned on.
+- **Checked:**
+  - 50 browser tests and 92 unit tests pass. The layout sweep passes with 0 problems.
+  - Screenshots: a service page, an industry page, the footer and the 404 page.
+- **To bring the demos back:** set `DEMOS_VISIBLE = true`, build, and restore the two texts above (the originals are in `future-notes.md` #5).
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-23 — Four service pages now speak to new businesses (not live yet)
 The owner's main target is people starting a new business, or wanting an app, a website or an online shop. The headline and the short intro of four service pages were rewritten for them in all three languages. The owner approved the drafts first.
 - **Changed (headline and intro):**

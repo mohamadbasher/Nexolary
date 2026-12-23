@@ -56,7 +56,7 @@ const en: Dict = {
       { q: "How do you estimate a project?", a: "We review your workflow and integrations, then send a tailored proposal outlining deliverables and support." },
       { q: "Do you work in Arabic, Hebrew and English?", a: "Yes. We work and deliver in all three, and our systems support right-to-left and left-to-right layouts." },
       { q: "Can you work with the systems we already use?", a: "Usually. We review your current tools first and connect or improve them before suggesting a replacement." },
-      { q: "Are the demos real products?", a: "They are simulations with fictional records, built to show a workflow. Your project is designed around your own process." },
+      { demos: true, q: "Are the demos real products?", a: "They are simulations with fictional records, built to show a workflow. Your project is designed around your own process." },
       { q: "Which markets do you serve?", a: "Businesses in Israel and in the Gulf. Choose your market in the enquiry form and we will tell you what we can offer there." },
     ],
     contactTitle: "Which part of your work takes too long?",
@@ -158,7 +158,7 @@ const en: Dict = {
   },
   industriesPage: {
     title: "Industries",
-    intro: "Seven ways in, depending on how your business works. Each one links to a demo and the services that usually fit.",
+    intro: "Seven ways in, depending on how your business works. Each one shows how the work runs and the services that usually fit.",
   },
   industry: {
     buyer: "Your customer's day", operator: "Your team's day", bottleneck: "The bottleneck", timeline: "How the workflow runs",
@@ -675,7 +675,7 @@ const en: Dict = {
     title: "Tell us about your project",
     intro: "Takes about a minute. We only ask for what we need to reply.",
     name: "Name", company: "Company", market: "Country or market",
-    marketClosed: "We are not taking projects in this market yet. You are welcome to read about our services and try the demos. Enquiries from this market will open after review.",
+    marketClosed: "We are not taking projects in this market yet. You are welcome to read about our services. Enquiries from this market will open after review.",
     service: "What do you need?", help: "Help me choose", channel: "Preferred way to hear back",
     channels: { phone: "Phone call", whatsapp: "WhatsApp", email: "Email" },
     email: "Email", phone: "Phone number", callingCode: "Country code", language: "Reply language",

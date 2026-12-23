@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LOCALES, href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { DEMOS, DEMO_IDS, isDemoId } from "@/content/catalog";
 import { pageMetadata } from "@/lib/seo";
@@ -18,14 +19,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, demoId } = await params;
-  if (!isLocale(locale) || !isDemoId(demoId)) return {};
+  if (!isLocale(locale) || !isDemoId(demoId) || !DEMOS_VISIBLE) return {};
   const c = getDict(locale).demos[demoId];
   return pageMetadata({ locale, path: `/demos/${demoId}`, title: c.title, description: c.summary });
 }
 
 export default async function DemoPage({ params }: P) {
   const { locale, demoId } = await params;
-  if (!isLocale(locale) || !isDemoId(demoId)) notFound();
+  // Hidden while the demos are reworked (lib/features.ts).
+  if (!isLocale(locale) || !isDemoId(demoId) || !DEMOS_VISIBLE) notFound();
   const d = getDict(locale);
   const c = d.demos[demoId];
   const entry = DEMOS.find((x) => x.id === demoId)!;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { href, LOCALES, LOCALE_NAMES, type Locale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { GROUP_ORDER, serviceById } from "@/content/catalog";
 import { CONTACT, whatsappHref } from "@/content/contact";
 import type { Dict } from "@/content/types";
@@ -34,7 +35,7 @@ export default function Footer({ locale, d, flush }: { locale: Locale; d: Dict; 
               <li><Link href={href(locale, "/about")}>{d.nav.about}</Link></li>
               <li><Link href={href(locale, "/process")}>{d.nav.process}</Link></li>
               <li><Link href={href(locale, "/industries")}>{d.nav.industries}</Link></li>
-              <li><Link href={href(locale, "/demos")}>{d.nav.demos}</Link></li>
+              {DEMOS_VISIBLE && <li><Link href={href(locale, "/demos")}>{d.nav.demos}</Link></li>}
             </ul>
           </div>
           <div>

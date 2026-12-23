@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { DEMOS_VISIBLE } from "../../lib/features";
 
 test.describe("M/V locales and routing", () => {
   for (const [loc, dir] of [["ar", "rtl"], ["he", "rtl"], ["en", "ltr"]] as const) {
@@ -42,7 +43,8 @@ test.describe("L01 link crawl", () => {
   test("every sitemap page and every internal link answers 200", async ({ request, baseURL }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     const pages = [...xml.matchAll(/<loc>https:\/\/nexolary\.com([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(pages.length).toBe(126);
+    // 42 pages × 3 languages; the 9 demo pages per language are left out while the demos are hidden.
+    expect(pages.length).toBe(DEMOS_VISIBLE ? 126 : 99);
     const seen = new Set<string>();
     const bad: string[] = [];
     for (const p of pages) {
@@ -81,7 +83,7 @@ test.describe("V a11y basics", () => {
   });
   test("no horizontal scroll at 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    for (const p of ["/ar", "/he/contact", "/en/demos/field"]) {
+    for (const p of ["/ar", "/he/contact", DEMOS_VISIBLE ? "/en/demos/field" : "/en/industries"]) {
       await page.goto(p);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, p).toBeLessThanOrEqual(1);

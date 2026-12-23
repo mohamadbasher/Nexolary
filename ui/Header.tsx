@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { LOCALE_COOKIE, LOCALE_NAMES, href, switchLocalePath, type Locale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { carryQuery } from "@/lib/market-client";
 import type { Dict } from "@/content/types";
 import type { IndustrySlug, ServiceSlug } from "@/content/catalog";
@@ -249,7 +250,7 @@ export default function Header({ locale, nav, cta, menu }: Props) {
     { id: "services", label: nav.services, path: "/services", panel: servicesPanel, wide: true, clickOpensPage: true },
     { id: "industries", label: nav.industries, path: "/industries", panel: industriesPanel, wide: false, clickOpensPage: true },
   ];
-  const plain = (path: string, label: string, current: boolean) => (
+  const plain = (path: string, label: string, current: boolean, hidden = false) => hidden ? null : (
     <li>
       <Link href={href(locale, path)} className="nav-item" aria-current={current ? "page" : undefined} data-current={current || undefined}
         onPointerEnter={(e) => { if (e.pointerType === "mouse") { clearTimer(); if (openRef.current) setOpen(null); } moveGlider(e.currentTarget); }}
@@ -301,7 +302,7 @@ export default function Header({ locale, nav, cta, menu }: Props) {
                 </li>
               );
             })}
-            {plain("/demos", nav.demos, under("/demos"))}
+            {plain("/demos", nav.demos, under("/demos"), !DEMOS_VISIBLE)}
             {plain("/about", nav.about, under("/about"))}
             {plain("/process", nav.process, under("/process"))}
           </ul>
@@ -392,7 +393,7 @@ export default function Header({ locale, nav, cta, menu }: Props) {
                   </li>
                 );
               })}
-              {[["/demos", nav.demos], ["/about", nav.about], ["/process", nav.process], ["/contact", nav.contact]].map(([p, label]) => (
+              {[...(DEMOS_VISIBLE ? [["/demos", nav.demos]] : []), ["/about", nav.about], ["/process", nav.process], ["/contact", nav.contact]].map(([p, label]) => (
                 <li key={p}><Link href={href(locale, p)} className="drawer-link" aria-current={under(p) ? "page" : undefined} onClick={() => drawerRef.current?.close()}>{label}</Link></li>
               ))}
             </ul>

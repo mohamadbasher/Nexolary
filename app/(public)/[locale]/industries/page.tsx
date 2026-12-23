@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { INDUSTRIES } from "@/content/catalog";
 import { pageMetadata } from "@/lib/seo";
@@ -60,7 +61,7 @@ export default async function IndustriesIndex({ params }: P) {
                 <p>{c.intro}</p>
                 <div className="ix-actions">
                   <Link href={href(locale, `/industries/${i.slug}`)} className="btn btn-mint btn-sm">{d.cta.learnMore} <IconArrow className="arrow" size={17} /></Link>
-                  <Link href={href(locale, `/demos/${i.demo}`)} className="link-arrow">{L.demo} <IconArrow size={17} /></Link>
+                  {DEMOS_VISIBLE && <Link href={href(locale, `/demos/${i.demo}`)} className="link-arrow">{L.demo} <IconArrow size={17} /></Link>}
                 </div>
               </header>
               <div className="ix-body">
@@ -86,7 +87,7 @@ export default async function IndustriesIndex({ params }: P) {
       <section className="section fx-sec fx-cta">
         <div className="section-fx" aria-hidden="true"><span className="ambient c1" /></div>
         <div className="container">
-          <CtaBand note={d.look.replyPromise} title={L.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={{ label: d.cta.tryDemo, href: href(locale, "/demos") }} />
+          <CtaBand note={d.look.replyPromise} title={L.ctaTitle} text={d.service.ctaText} primary={{ label: d.cta.discuss, href: href(locale, "/contact") }} secondary={DEMOS_VISIBLE ? { label: d.cta.tryDemo, href: href(locale, "/demos") } : undefined} />
         </div>
       </section>
     </>

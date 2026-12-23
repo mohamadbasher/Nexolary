@@ -59,7 +59,7 @@ export type Dict = {
     demosTitle: string; demosSub: string;
     processTitle: string; processSub: string;
     termsTitle: string; termsSub: string; terms: { t: string; d: string }[];
-    faqTitle: string; faqs: QA[];
+    faqTitle: string; faqs: (QA & { demos?: true })[]; // demos: hidden while the demos are hidden (lib/features.ts)
     contactTitle: string; contactSub: string;
   };
   /** Copy for the v2 home layout (gradient titles are [plain, accent]). */

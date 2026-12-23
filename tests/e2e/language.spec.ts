@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { DEMOS_VISIBLE } from "../../lib/features";
 
 /** Language review fixes that only show up in the running site. */
 
@@ -26,6 +27,7 @@ test("the spam trap field is out of the tab order and the accessibility tree", a
 });
 
 test("shop: the last item reads as singular before reserving and after cancelling", async ({ page }) => {
+  test.skip(!DEMOS_VISIBLE, "The demos are hidden (lib/features.ts).");
   await page.goto("/he/demos/shop");
   const green = page.locator(".option").first();
   await expect(green).toContainText("נותרה יחידה אחת");
@@ -39,6 +41,7 @@ test("shop: the last item reads as singular before reserving and after cancellin
 });
 
 test("wholesale staff view: one order is singular", async ({ page }) => {
+  test.skip(!DEMOS_VISIBLE, "The demos are hidden (lib/features.ts).");
   await page.goto("/he/demos/b2b");
   await page.getByRole("button", { name: "הזמנה חוזרת" }).first().click();
   await page.getByRole("button", { name: "בדקו זמינות" }).first().click();
@@ -49,6 +52,7 @@ test("wholesale staff view: one order is singular", async ({ page }) => {
 });
 
 test("booking: the time slots have their own label", async ({ page }) => {
+  test.skip(!DEMOS_VISIBLE, "The demos are hidden (lib/features.ts).");
   await page.goto("/en/demos/booking");
   const times = page.getByRole("group", { name: "Appointment time" });
   await expect(times.getByRole("button", { name: "10:00", exact: true })).toBeVisible();
@@ -56,6 +60,7 @@ test("booking: the time slots have their own label", async ({ page }) => {
 });
 
 test("assistant: Arabic list commas and readable source names that link to the page", async ({ page }) => {
+  test.skip(!DEMOS_VISIBLE, "The demos are hidden (lib/features.ts).");
   await page.goto("/ar/demos/assistant");
   await page.locator(".option").first().click();
   const brief = page.getByTestId("asst-brief");

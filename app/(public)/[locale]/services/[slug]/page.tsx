@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LOCALES, href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { SERVICES, industriesForService, isServiceSlug, relatedServices, serviceBySlug } from "@/content/catalog";
 import { absolute, jsonLd, pageMetadata } from "@/lib/seo";
@@ -44,7 +45,7 @@ export default async function ServicePage({ params }: P) {
         eyebrow={`${L.group}: ${d.groups[s.group]}`} title={c.h1} lead={c.intro}
         actions={<>
           <Link href={contact} className="btn btn-mint">{d.cta.discuss} <IconArrow className="arrow" size={18} /></Link>
-          <Link href={href(locale, `/demos/${s.demo}`)} className="btn btn-ghost-dark">{d.cta.tryDemo}</Link>
+          {DEMOS_VISIBLE && <Link href={href(locale, `/demos/${s.demo}`)} className="btn btn-ghost-dark">{d.cta.tryDemo}</Link>}
         </>}
       />
       <section className="section">
@@ -86,13 +87,15 @@ export default async function ServicePage({ params }: P) {
             </div>
           </div>
           <aside className="aside-sticky">
-            <div className="card">
-              <p className="eyebrow">{L.demo}</p>
-              <h3>{demo.title}</h3>
-              <p>{demo.summary}</p>
-              <p className="hint" style={{ marginTop: 10 }}><strong>{L.demoShows}:</strong> {c.demoNote}</p>
-              <Link href={href(locale, `/demos/${s.demo}`)} className="btn btn-pine btn-block" style={{ marginTop: 16 }}>{d.cta.openDemo}</Link>
-            </div>
+            {DEMOS_VISIBLE && (
+              <div className="card">
+                <p className="eyebrow">{L.demo}</p>
+                <h3>{demo.title}</h3>
+                <p>{demo.summary}</p>
+                <p className="hint" style={{ marginTop: 10 }}><strong>{L.demoShows}:</strong> {c.demoNote}</p>
+                <Link href={href(locale, `/demos/${s.demo}`)} className="btn btn-pine btn-block" style={{ marginTop: 16 }}>{d.cta.openDemo}</Link>
+              </div>
+            )}
             <div className="card">
               <h3 style={{ fontSize: "1rem" }}>{L.related}</h3>
               <ul className="tags" style={{ marginTop: 10 }}>

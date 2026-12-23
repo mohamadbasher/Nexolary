@@ -1,4 +1,5 @@
 import { test } from "@playwright/test";
+import { DEMOS_VISIBLE } from "../../lib/features";
 
 /** Screenshots for docs/evidence at the brief's widths. */
 const widths = [360, 768, 1366];
@@ -11,7 +12,7 @@ for (const loc of ["ar", "he", "en"]) {
     });
   }
 }
-for (const p of ["demos/b2b", "contact", "services/erp", "industries/contractors"]) {
+for (const p of [...(DEMOS_VISIBLE ? ["demos/b2b"] : []), "contact", "services/erp", "industries/contractors"]) {
   test(`evidence ar ${p}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/ar/${p}`);

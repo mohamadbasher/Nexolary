@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { href, isLocale } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { GROUP_ORDER, INDUSTRIES, serviceById } from "@/content/catalog";
 import { CONTACT, whatsappHref } from "@/content/contact";
@@ -200,7 +201,7 @@ export default async function Home({ params }: P) {
             <p>{L.faqSub}</p>
             <p><Link href={href(locale, "/contact")} className="link-arrow">{d.cta.discuss} <IconArrow size={18} /></Link></p>
           </div>
-          <Faq items={d.home.faqs} />
+          <Faq items={DEMOS_VISIBLE ? d.home.faqs : d.home.faqs.filter((f) => !f.demos)} />
         </div>
       </section>
 

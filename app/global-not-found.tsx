@@ -4,6 +4,7 @@ import { Inter, Noto_Sans_Arabic, Heebo } from "next/font/google";
 import "@/ui/site.css";
 import { getDict } from "@/content";
 import { LOCALES } from "@/lib/i18n";
+import { DEMOS_VISIBLE } from "@/lib/features";
 import { Logo } from "@/ui/Logo";
 import LocalizedNotFound from "@/features/notfound/LocalizedNotFound";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = { title: "404 · Nexolary" };
 export default function GlobalNotFound() {
   const copy = Object.fromEntries(LOCALES.map((l) => {
     const d = getDict(l);
-    return [l, { ...d.notFound, services: d.cta.allServices, demos: d.cta.allDemos }];
+    return [l, { ...d.notFound, services: d.cta.allServices, demos: DEMOS_VISIBLE ? d.cta.allDemos : undefined }];
   })) as Parameters<typeof LocalizedNotFound>[0]["copy"];
   return (
     <html lang="he" dir="rtl" className={`${inter.variable} ${arabic.variable} ${hebrew.variable}`}>
