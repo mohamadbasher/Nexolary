@@ -144,6 +144,25 @@ test("a mouse click on Industries opens the all-industries page; the menu still 
   await expect(page.getByRole("button", { name: "حسب المجال" })).toHaveAttribute("aria-expanded", "false");
 });
 
+test("industries page: one band per industry, in the services-page style", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/en/industries");
+  await expect(page.locator(".jump-pills a")).toHaveCount(7);
+  const bands = page.locator("section.svc-group");
+  await expect(bands).toHaveCount(7);
+  const first = page.locator("section#distributors");
+  await expect(first.locator("h2")).toHaveText("Importers and wholesalers");
+  await expect(first.locator(".ix-steps li")).toHaveCount(4);
+  await expect(first.locator(".svc-chips a")).toHaveCount(4);
+  await expect(first.getByRole("link", { name: "Learn more" })).toHaveAttribute("href", "/en/industries/distributors");
+  await expect(first.getByRole("link", { name: "Try the workflow" })).toHaveAttribute("href", "/en/demos/b2b");
+  // The coloured line sits between bands (and above the closing box), not above the first band.
+  const lines = await page.locator("section.svc-group, section.fx-cta").evaluateAll((els) => els.map((s) => getComputedStyle(s, "::before").content !== "none"));
+  expect(lines).toEqual([false, true, true, true, true, true, true, true]);
+  await page.getByRole("link", { name: "Product founders" }).click();
+  await expect(page).toHaveURL(/#founders$/);
+});
+
 test("hero: new headline and a single call to action", async ({ page }) => {
   await desktop(page, "/en");
   await expect(page.locator("h1")).toHaveText("Technology that moves your business forward.");

@@ -1214,3 +1214,28 @@ dialog.modal p { color: var(--muted); }
   .sc-body p, .sc-body .link-arrow { grid-column: 1 / -1; }
 }
 @media (forced-colors: active) { .jump-pills a { border-color: ButtonText; } }
+
+/* ---------- Industries page: the same bands; the right side holds the bottleneck → first step pair,
+   the four workflow steps and the services that usually fit ---------- */
+.svc-group-head .ix-lead { color: var(--text); font-weight: 700; font-size: 1.12rem; line-height: 1.45; }
+.svc-group-head .ix-lead + p { margin-top: var(--s2); }
+.ix-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: var(--s5); }
+.ix-body { display: grid; gap: 16px; }
+.ix-flow { padding: 24px; border-radius: var(--r-lg); }
+.ix-flow h3, .ix-fit h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); margin: 0 0 14px; }
+html:is([lang="ar"], [lang="he"]) :is(.ix-flow, .ix-fit) h3 { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.ix-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px 24px; counter-reset: ix; }
+@media (min-width: 700px) { .ix-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ix-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: ix; font-size: 0.95rem; line-height: 1.5; }
+.ix-steps li::before {
+  content: counter(ix); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-top: -2px;
+  font-size: 0.8rem; font-weight: 900; background: var(--grad); color: #07070f; font-family: var(--font-en), sans-serif;
+  box-shadow: 0 0 0 4px rgb(124 92 255 / 14%), 0 6px 16px -6px rgb(124 92 255 / 80%);
+}
+.ix-fit { padding: 4px 4px 0; }
+.ix-fit .svc-chips { margin: 0; }
+@media (max-width: 639px) {
+  .ix-flow { padding: 18px; }
+  .svc-group-head .ix-lead { font-size: 1.04rem; }
+}
+@media (forced-colors: active) { .ix-steps li::before { border: 1px solid CanvasText; } }

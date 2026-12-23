@@ -11,6 +11,21 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-23 — Industries page redesign (not live yet)
+- **Changed:** the all-industries page (`/industries`) now uses the same layout as the services page:
+  - Under the title, one shortcut pill per industry (with its icon) that jumps to its band.
+  - One band per industry, alternating light and dark, with the dotted glow and the violet→cyan line between bands.
+  - Each band, on one side: the icon, its number, the industry name, the headline and the short intro, a “Learn more” button (the industry page) and a “Try the workflow” link (its demo).
+  - On the other side: “The bottleneck” next to “The simplest project that helps”, the four workflow steps, and the services that usually fit (each links to its service page).
+  - A closing contact box: “Discuss your workflow”.
+- **Removed:** the old plain two-column list of seven cards.
+- All text comes from the existing industry pages in the three languages. No new claims or numbers.
+- **Added:** a browser test for the new page: 7 pills, 7 bands, the 4 steps, the links, and the lines between bands.
+- **Checked:**
+  - Screenshots: English and Hebrew on desktop, Arabic on a phone. No sideways scrolling.
+  - All 59 browser tests, 92 unit tests and the 210-check layout sweep pass.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-23 — Industries menu click opens the industries page (not live yet)
 - **Changed:** clicking “Industries” in the header with the mouse now opens the all-industries page (`/industries`), the same as Services. Hovering still opens the menu. On touch screens and with the keyboard, the menu still opens as before, and its “all industries” link goes to the same page.
 - **Changed:** the header tests now open the Industries menu by hover. **Added:** a browser test for the click (Arabic).
