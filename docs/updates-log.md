@@ -11,6 +11,23 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-23 — Four service pages now speak to new businesses (not live yet)
+The owner's main target is people starting a new business, or wanting an app, a website or an online shop. The headline and the short intro of four service pages were rewritten for them in all three languages. The owner approved the drafts first.
+- **Changed (headline and intro):**
+  - iOS and Android apps: “Your own iOS and Android app, from idea to launch” (was about field teams).
+  - Business websites: “A website that explains your business and makes it easy to reach you”.
+  - Online shops: “Your own online shop, with stock, orders and returns in one place”.
+  - SaaS products: “Turn your software idea into a real product, one step at a time”.
+- **Changed (name):** “E-commerce” is now “Online shops”, and «التجارة الإلكترونية» is now «المتاجر الإلكترونية». Hebrew was already «חנויות אונליין».
+- **Where it shows:** the top of each page, its card on the services page, the Services menu, the Google description and the page's search-engine data.
+- No new promises: no App Store approval, dates, prices or results. Every line matches what the page already lists as delivered. Arabic speaks to one person; Hebrew uses the site's plural form.
+- **Not changed yet:** the rest of these four pages (“Who it is for”, “What goes wrong today”, before/after, the related demo) still describe established businesses. The apps page still describes field teams. This is the suggested next step.
+- **Checked:**
+  - Screenshots: English, Hebrew and Arabic, on desktop and phone.
+  - The Services menu height is unchanged. Its tallest column decides the height.
+  - All 59 browser tests, 92 unit tests and the 210-check layout sweep pass.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-23 — Industries page redesign (not live yet)
 - **Changed:** the all-industries page (`/industries`) now uses the same layout as the services page:
   - Under the title, one shortcut pill per industry (with its icon) that jumps to its band.

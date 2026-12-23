@@ -191,8 +191,8 @@ const en: Dict = {
   services: {
     websites: {
       title: "Business websites",
-      h1: "Business websites that send each enquiry to the right person",
-      intro: "Turn a visit into a brief the right teammate can act on.",
+      h1: "A website that explains your business and makes it easy to reach you",
+      intro: "Clear pages for your customers, fast on phones, and a form that sends each enquiry to the right person.",
       customer: "A showroom or service company that explains the same thing to every caller.",
       failure: "Enquiries arrive as a phone call or a vague message, and nobody knows which page or campaign they came from.",
       before: "A visitor reads a generic page, calls, and repeats their story to two people.",
@@ -212,9 +212,9 @@ const en: Dict = {
       ],
     },
     commerce: {
-      title: "E-commerce",
-      h1: "Online stores where stock, orders and returns stay in sync",
-      intro: "Keep storefront orders, stock and returns in sync.",
+      title: "Online shops",
+      h1: "Your own online shop, with stock, orders and returns in one place",
+      intro: "Starting out or already selling: customers order and pay online, and your stock stays up to date.",
       customer: "A shop that sells in the branch and online and is afraid of selling the last item twice.",
       failure: "The website shows an item in stock that was sold in the shop an hour ago, and someone has to call the customer to cancel.",
       before: "Stock is updated by hand at night; online orders and in-store sales collide.",
@@ -301,8 +301,8 @@ const en: Dict = {
     },
     mobile: {
       title: "iOS and Android apps",
-      h1: "Mobile apps that let your team finish the job in the field",
-      intro: "Help field teams finish a job on mobile, with offline support where needed.",
+      h1: "Your own iOS and Android app, from idea to launch",
+      intro: "We design, build and test your app, then help you submit it to the stores under your own accounts.",
       customer: "A company whose field teams need camera access, notifications or data syncing for routine tasks.",
       failure: "Technicians write notes on paper, photos stay on personal phones, and the office learns what happened the next day.",
       before: "Work is reported by calls and messages that someone retypes later.",
@@ -543,8 +543,8 @@ const en: Dict = {
     },
     saas: {
       title: "SaaS product development",
-      h1: "Test one core workflow with real users before building the full SaaS platform",
-      intro: "Validate one customer journey before building the full platform.",
+      h1: "Turn your software idea into a real product, one step at a time",
+      intro: "Start with a prototype and one working version for real users, then grow it once it proves itself.",
       customer: "A founder with a specific problem and users available to try a solution.",
       failure: "Months are spent building a full platform before learning that users only need one part of it.",
       before: "A long feature list, a large budget and no proof that anyone will use the product repeatedly.",
