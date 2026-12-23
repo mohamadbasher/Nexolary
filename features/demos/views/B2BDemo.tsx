@@ -6,6 +6,7 @@ import { useDemo } from "../useDemo";
 import { b2bInit, b2bReducer, type StoreId } from "../machines";
 import { demoStrings } from "../strings";
 import { fill, noticeOf, toneOf, type DemoViewProps } from "./common";
+import { pluralOf } from "@/lib/plural";
 
 export default function B2BDemo({ locale, t, cta, service }: DemoViewProps) {
   const S = demoStrings(locale).b2b;
@@ -99,7 +100,7 @@ export default function B2BDemo({ locale, t, cta, service }: DemoViewProps) {
       ) : (
         <div className="panel op">
           <div className="panel-head"><h3>{S.queue}</h3><span className="chip chip-info">{S[state.store]}</span></div>
-          <p><strong className="num">{fill(S.pending, { n: state.pending[state.store] })}</strong></p>
+          <p><strong className="num">{pluralOf(locale, S, "pending", state.pending[state.store])}</strong></p>
           {d?.submitted && (
             <ul className="option-list" style={{ marginTop: 12 }}>
               {d.lines.map((l) => (

@@ -7,9 +7,42 @@ Every change to the Nexolary site, newest first.
 - Ideas the owner saved for later go in [future-notes.md](future-notes.md). Remove an idea from there once it is done, and record it here.
 - The reasons behind design and product choices are in [decisions.md](decisions.md).
 
-**Live status:** nexolary.com still serves the old site (v1, branch `main`). The new site (v2) is on branch `rebuild-v2` and is **not live** yet. Going live follows [release.md](release.md) and needs the owner's yes.
+**Live status:** nexolary.com serves the new site (v2) since 2026-12-22. Later changes are on branch `rebuild-v2` and go live only with the owner's yes (see [release.md](release.md)). Each entry says whether it is live.
 
 ---
+
+## 2026-12-23 — Language review: grammar and wording in all three languages (not live yet)
+Based on the owner's review file (Arabic, Hebrew, English; 42 pages each). All ten decisions in it were approved by the owner.
+- **Changed (counts):** numbers now take the right singular, dual or plural form in each language:
+  - The form error summary: “Please check the following field”, «נא לבדוק את השדה הבא», «يرجى مراجعة الحقل التالي», with the right forms for 2, 3 and more.
+  - Shop stock: «נותרה יחידה אחת», «تبقّت قطعة واحدة».
+  - The wholesale staff queue: «הזמנה אחת בחשבון הזה ממתינה לבדיקה».
+  - This uses a new helper (`lib/plural.ts`) built on the browser's plural rules.
+- **Changed (wording):** the review's fixes on the home, about, process, contact and legal pages (legal: wording only, the draft notice stays), all 17 services, 7 industries, 8 demos, the form, the privacy settings and the footer. This includes:
+  - The shared support paragraph on every service page.
+  - The contact paragraph («سنطرح عليك بعض الأسئلة، ثم نرسل لك عرضًا مخصّصًا…»).
+  - The accounts and permissions sentence.
+  - One demo notice for all eight demos: no orders, bookings, payments or messages.
+- **Changed (owner decisions):**
+  - Arabic always speaks to one person (hero: «التكنولوجيا التي ترتقي بأعمالك»).
+  - “tailored proposal” / «عرض مخصّص» / «הצעה מותאמת אישית».
+  - “Growing companies and sales teams”; “Contractors and field service teams”.
+  - Arabic analytics example now says finance.
+  - The CRM demo is “Unassigned enquiry” in all three languages.
+  - British spelling (catalogue, programme).
+  - «قائمة الطعام» instead of «منيو».
+  - «احكيلنا عن مشروعك» and the hero headlines are kept.
+- **Changed (service pages):** the demo box label is now “In this demo”, and its text no longer repeats “the demo shows”.
+- **Changed (demos):**
+  - Button names in the instructions match the real buttons (“Reserve for pickup”, “Restore connection”…).
+  - Quantity arrows (8 → 6) are now written in words.
+  - The assistant's sources show section names in the visitor's language and link to the right section (new anchors on service pages); Arabic lists use «،».
+- **Fixed (accessibility):**
+  - The booking time buttons have their own label for screen readers (“Appointment time”), separate from “Day”.
+  - The hidden anti-spam field is now fully hidden from screen readers and the keyboard (`inert`) and still works.
+- **Added:** unit tests for the plural forms, and browser tests for the singular forms, the booking label, the spam field and the assistant sources. Updated the demo tests for the renamed buttons.
+- **Checked:** types, lint, 92 unit tests, 57 browser tests and the 210-check layout sweep all pass. Screenshots of the changed spots look right.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
 
 ## 2026-12-23 — Services menu click + new services page (not live yet)
 - **Changed:** clicking “Services” in the header with the mouse now opens the all-services page. Hovering still opens the menu. On touch screens and with the keyboard, the menu still opens as before, and its “all services” link goes to the same page.

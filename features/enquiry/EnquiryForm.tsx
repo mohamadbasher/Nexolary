@@ -7,6 +7,7 @@ import { LOCALES, LOCALE_NAMES, type Locale } from "@/lib/i18n";
 import { MARKETS, MARKET_CODES, TIMEZONES, type Market } from "@/content/markets";
 import { readMarket, writeMarket } from "@/lib/market-client";
 import { track } from "@/lib/analytics";
+import { plural } from "@/lib/plural";
 import { IconAlert, IconCheck } from "@/ui/icons";
 import { normalizePhone } from "./schema";
 
@@ -175,7 +176,8 @@ export default function EnquiryForm(p: Props) {
       else if (res.status === 400) {
         const map: Partial<Record<FieldKey, string>> = {};
         for (const f of (data.fields as string[]) ?? []) {
-          if (f in t.errors) map[f as FieldKey] = (t.errors as Record<string, string>)[f];
+          const msg = (t.errors as unknown as Record<string, unknown>)[f];
+          if (typeof msg === "string") map[f as FieldKey] = msg;
           else if (["notes", "tools", "company"].includes(f)) map[f as FieldKey] = t.errors.tooLong;
         }
         if (Object.keys(map).length) showErrors(map); else setBanner({ tone: "bad", text: t.errors.generic });
@@ -233,7 +235,7 @@ export default function EnquiryForm(p: Props) {
 
       {errList.length > 0 && (
         <div className="err-summary" ref={summaryRef} tabIndex={-1} role="alert">
-          <p><strong>{t.errors.summary.replace("{count}", String(errList.length))}</strong></p>
+          <p><strong>{plural(p.locale, errList.length, t.errors.summary)}</strong></p>
           <ul>
             {errList.map(([k, m]) => (
               <li key={k}><a href={`#f-${k}`} onClick={(e) => { e.preventDefault(); document.getElementById(`f-${k}`)?.focus(); }}>{m}</a></li>
@@ -243,8 +245,8 @@ export default function EnquiryForm(p: Props) {
       )}
       {banner && <div className={`notice ${banner.tone}`} role="alert">{banner.text}</div>}
 
-      {/* Honeypot: hidden from people and assistive tech. */}
-      <div className="hp" aria-hidden="true">
+      {/* Honeypot for spam bots: hidden from people, screen readers and the tab order (inert). */}
+      <div className="hp" aria-hidden="true" inert>
         <label>Website<input tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set("website", e.target.value)} name="website" /></label>
       </div>
 

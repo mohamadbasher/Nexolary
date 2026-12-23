@@ -6,7 +6,7 @@ test("D01 b2b golden path and store isolation", async ({ page }) => {
   await page.goto("/en/demos/b2b");
   await page.getByRole("button", { name: "Repeat last order" }).click();
   await page.getByRole("button", { name: "Check availability" }).click();
-  await expect(status(page)).toContainText("short");
+  await expect(status(page)).toContainText("enough stock");
   await page.getByRole("button", { name: "Accept 6" }).click();
   await page.getByRole("button", { name: "Send for staff review" }).click();
   await expect(page.getByTestId("demo-done")).toBeVisible();
@@ -20,7 +20,7 @@ test("D01 b2b golden path and store isolation", async ({ page }) => {
 
 test("D02 restaurant: sold out blocks, one ticket", async ({ page }) => {
   await page.goto("/en/demos/restaurant");
-  await page.getByRole("button", { name: "Add, no onion" }).click();
+  await page.getByRole("button", { name: "Add without onion" }).click();
   await page.getByRole("button", { name: /Halloumi sandwich.*Mark sold out/ }).click();
   await page.getByRole("button", { name: "Send to kitchen" }).click();
   await expect(status(page)).toContainText("sold out");
@@ -39,7 +39,7 @@ test("D03 shop: last item once, restore once", async ({ page }) => {
   await page.locator(".seg button").first().click();
   await page.getByRole("button", { name: "שריינו לאיסוף" }).dblclick();
   await expect(page.getByTestId("prep-card")).toBeVisible();
-  await page.getByRole("button", { name: "נסו להזמין עוד אחד" }).click();
+  await page.getByRole("button", { name: "נסו לשריין יחידה נוספת" }).click();
   await expect(status(page)).toContainText("אזל");
   await page.getByRole("button", { name: "בטלו הזמנה" }).click();
   await expect(page.getByTestId("demo-done")).toBeVisible();
@@ -66,7 +66,7 @@ test("D06 booking: conflict gives alternatives", async ({ page }) => {
   await page.getByRole("button", { name: "Confirm booking" }).click();
   await page.getByRole("button", { name: /Switch to Customer B/ }).click();
   await page.getByRole("button", { name: "Confirm booking" }).click();
-  await expect(page.getByText("Free alternatives")).toBeVisible();
+  await expect(page.getByText("Available times")).toBeVisible();
   await page.getByRole("button", { name: "Cancel Customer A's booking" }).click();
   await expect(page.getByTestId("demo-done")).toBeVisible();
 });
@@ -74,7 +74,7 @@ test("D06 booking: conflict gives alternatives", async ({ page }) => {
 test("D07 field: offline report saved once", async ({ page }) => {
   await page.goto("/en/demos/field");
   await page.getByRole("button", { name: "Dispatch to Sami" }).click();
-  await page.getByRole("button", { name: "Technician phone", exact: true }).first().click();
+  await page.getByRole("button", { name: "Technician's phone", exact: true }).first().click();
   await page.getByRole("button", { name: "Start job" }).click();
   await page.getByRole("button", { name: /Before photo/ }).click();
   await page.getByRole("button", { name: /Report missing bracket/ }).click();
@@ -82,7 +82,7 @@ test("D07 field: offline report saved once", async ({ page }) => {
   await page.getByRole("button", { name: "Submit report" }).click();
   await page.getByRole("button", { name: "Submit report" }).click();
   await expect(status(page)).toContainText("won't be sent twice");
-  await page.getByRole("button", { name: "Signal back" }).click();
+  await page.getByRole("button", { name: "Restore connection" }).click();
   await page.locator(".seg").getByRole("button", { name: "Supervisor" }).click();
   await page.getByRole("button", { name: "Close job" }).click();
   await expect(status(page)).toContainText("missing");
@@ -93,8 +93,8 @@ test("D07 field: offline report saved once", async ({ page }) => {
 
 test("D05 crm and D08 assistant render and complete", async ({ page }) => {
   await page.goto("/en/demos/crm");
-  await page.getByRole("button", { name: /Receive form event/ }).click();
-  await page.getByRole("button", { name: "Receive the same event again" }).click();
+  await page.getByRole("button", { name: /Receive a sample enquiry/ }).click();
+  await page.getByRole("button", { name: "Receive the same enquiry again" }).click();
   await expect(page.getByText("Records: 1")).toBeVisible();
   await page.getByRole("button", { name: "Noor" }).click();
   await page.getByRole("button", { name: "Tomorrow 10:00" }).click();

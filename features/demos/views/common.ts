@@ -29,6 +29,11 @@ export function noticeOf(table: Record<string, string>, code: string | null): st
   return table[`n_${code}`] ?? null;
 }
 
+/** List separator: Arabic uses its own comma. */
+export function listSep(locale: Locale): string {
+  return locale === "ar" ? "، " : ", ";
+}
+
 export function fill(s: string, vars: Record<string, string | number>): string {
   return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
 }

@@ -12,10 +12,18 @@ function strings(v: unknown, path = "", out: [string, string][] = []): [string, 
   else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) strings(x, path ? `${path}.${k}` : k, out);
   return out;
 }
+/* Plural forms differ by language on purpose (Arabic has six, Hebrew three, English two),
+   so a plural set counts as one unit and the extra `_two`/`_few`… demo keys are ignored. */
+const PLURAL_KEY = /^(zero|one|two|few|many|other|=\d+)$/;
+const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
 function shape(v: unknown): unknown {
   if (typeof v === "string") return "s";
   if (Array.isArray(v)) return v.map(shape);
-  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).sort().map(([k, x]) => [k, shape(x)]));
+  if (v && typeof v === "object") {
+    const keys = Object.keys(v);
+    if (keys.includes("other") && keys.every((k) => PLURAL_KEY.test(k))) return "plural";
+    return Object.fromEntries(Object.entries(v).filter(([k]) => !PLURAL_SUFFIX.test(k)).sort().map(([k, x]) => [k, shape(x)]));
+  }
   return typeof v;
 }
 

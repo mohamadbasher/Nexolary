@@ -5,6 +5,7 @@ import { useDemo } from "../useDemo";
 import { shopInit, shopReducer, type Variant } from "../machines";
 import { demoStrings } from "../strings";
 import { fill, noticeOf, toneOf, type DemoViewProps } from "./common";
+import { pluralOf } from "@/lib/plural";
 
 export default function ShopDemo({ locale, t, cta, service }: DemoViewProps) {
   const S = demoStrings(locale).shop;
@@ -37,7 +38,7 @@ export default function ShopDemo({ locale, t, cta, service }: DemoViewProps) {
                     {S[v]}
                   </span>
                   <span className={`chip ${s.stock[v] === 0 ? "chip-bad" : s.stock[v] === 1 ? "chip-warn" : "chip-ok"}`}>
-                    {s.stock[v] === 0 ? S.soldOut : <span className="num">{fill(S.left, { n: s.stock[v] })}</span>}
+                    {s.stock[v] === 0 ? S.soldOut : <span className="num">{pluralOf(locale, S, "left", s.stock[v])}</span>}
                   </span>
                 </button>
               ))}

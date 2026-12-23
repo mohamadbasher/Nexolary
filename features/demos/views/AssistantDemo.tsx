@@ -4,7 +4,8 @@ import DemoShell, { stepsFrom } from "../DemoShell";
 import { useDemo } from "../useDemo";
 import { asstBrief, asstInit, asstReducer, type AsstMessage } from "../machines";
 import { demoStrings } from "../strings";
-import { labelOf, noticeOf, toneOf, type DemoViewProps } from "./common";
+import { labelOf, listSep, noticeOf, toneOf, type DemoViewProps } from "./common";
+import { href } from "@/lib/i18n";
 
 const QUESTIONS = [
   { field: "teams", q: "q_teams", options: ["1-3", "4-10", "10+"] },
@@ -74,8 +75,11 @@ export default function AssistantDemo({ locale, t, cta, service }: DemoViewProps
               <dt>{S.software}</dt><dd>{brief.summary.software ? L[brief.summary.software] : "—"}</dd>
               <dt>{S.timeline}</dt><dd>{brief.summary.timeline ? L[brief.summary.timeline] : "—"}</dd>
             </>}
-            <dt>{S.missing}</dt><dd>{brief.missingFields.length ? brief.missingFields.map((f) => L[f]).join(", ") : S.none}</dd>
-            <dt>{S.sources}</dt><dd className="ltr" style={{ fontWeight: 500, fontSize: "0.85rem" }}>{brief.citations.length ? brief.citations.join(" · ") : S.none}</dd>
+            <dt>{S.missing}</dt><dd>{brief.missingFields.length ? brief.missingFields.map((f) => L[f]).join(listSep(locale)) : S.none}</dd>
+            <dt>{S.sources}</dt><dd style={{ fontWeight: 500, fontSize: "0.85rem" }}>{brief.citations.length
+              /* The citation keeps its real path as the link; the visitor reads the section name in their language. */
+              ? brief.citations.map((c, i) => <span key={c}>{i > 0 && " · "}<a href={href(locale, "/" + c)}>{L["src_" + (c.split("#")[1] ?? "")] ?? c}</a></span>)
+              : S.none}</dd>
             <dt>{labelOf(S.outbound)}</dt><dd className="num">{s.outboundCalls}</dd>
           </dl>
           <button type="button" className="btn btn-pine" style={{ marginTop: 14 }} disabled={s.handoff} onClick={() => dispatch({ type: "handoff" })}>{S.handoff}</button>

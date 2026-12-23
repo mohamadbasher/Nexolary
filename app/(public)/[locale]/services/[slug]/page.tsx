@@ -62,7 +62,7 @@ export default async function ServicePage({ params }: P) {
                 <div className="after"><h3>{L.after}</h3><p>{c.after}</p></div>
               </div>
             </div>
-            <div className="block">
+            <div className="block" id="deliverables">
               <h2>{L.deliverables}</h2>
               <ul className="checks">{c.deliverables.map((x) => <li key={x}><IconCheck size={18} /><span>{x}</span></li>)}</ul>
             </div>
@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: P) {
               <h2>{L.question}</h2>
               <p className="quote-q">{c.question}</p>
             </div>
-            <div className="block">
+            <div className="block" id="faq">
               <h2>{L.faq}</h2>
               <Faq items={c.faqs} />
             </div>

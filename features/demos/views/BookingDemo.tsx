@@ -4,7 +4,7 @@ import DemoShell, { stepsFrom } from "../DemoShell";
 import { useDemo } from "../useDemo";
 import { BOOKING_SLOTS, bookingInit, bookingReducer, isPastSlot } from "../machines";
 import { demoStrings } from "../strings";
-import { fill, noticeOf, toneOf, type DemoViewProps } from "./common";
+import { fill, listSep, noticeOf, toneOf, type DemoViewProps } from "./common";
 
 export default function BookingDemo({ locale, t, cta, service }: DemoViewProps) {
   const S = demoStrings(locale).booking;
@@ -45,7 +45,7 @@ export default function BookingDemo({ locale, t, cta, service }: DemoViewProps) 
             </div>
           </fieldset>
         </div>
-        <div className="slots" role="group" aria-label={S.day} style={{ marginTop: 14 }}>
+        <div className="slots" role="group" aria-label={S.time} style={{ marginTop: 14 }}>
           {BOOKING_SLOTS.map((slot) => {
             const past = isPastSlot(s.day, slot);
             const tb = takenBy(slot);
@@ -97,7 +97,7 @@ export default function BookingDemo({ locale, t, cta, service }: DemoViewProps) 
             </tbody>
           </table>
         )}
-        {s.waitlist.length > 0 && <p className="hint" style={{ marginTop: 10 }}>{S.waiting}: {s.waitlist.map((c) => S[c]).join(", ")}</p>}
+        {s.waitlist.length > 0 && <p className="hint" style={{ marginTop: 10 }}>{S.waiting}: {s.waitlist.map((c) => S[c]).join(listSep(locale))}</p>}
       </div>
     </DemoShell>
   );

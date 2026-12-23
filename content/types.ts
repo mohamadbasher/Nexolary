@@ -1,5 +1,6 @@
 import type { DemoId, IndustrySlug, ServiceSlug } from "./catalog";
 import type { Market } from "./markets";
+import type { PluralForms } from "@/lib/plural";
 
 export type QA = { q: string; a: string };
 
@@ -117,7 +118,7 @@ export type Dict = {
     ack: string; marketing: string; marketingHint: string; send: string; sending: string; contextFrom: string;
     contextDemo: string; contextIndustry: string; clear: string;
     errors: {
-      summary: string; name: string; market: string; channel: string; email: string; phone: string;
+      summary: PluralForms; name: string; market: string; channel: string; email: string; phone: string;
       ack: string; tooLong: string; generic: string; throttled: string; conflict: string; unavailable: string;
       closed: string; network: string;
     };
