@@ -26,7 +26,7 @@ export default async function About({ params }: P) {
   const a = d.about;
   return (
     <>
-      <PageHero locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.nav.about }]} title={a.title} lead={a.intro} />
+      <PageHero locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.nav.about }]} title={a.title} lead={a.intro} gradTitle />
       <section className="section">
         <div className="container" style={{ display: "grid", gap: 56 }}>
           <div className="prose" style={{ maxWidth: 760 }}>

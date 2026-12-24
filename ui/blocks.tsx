@@ -20,7 +20,8 @@ export function HeroFx({ variant = "page" }: { variant?: "home" | "page" }) {
 }
 
 /** Inner-page hero with breadcrumbs and BreadcrumbList structured data. */
-export function PageHero(p: { locale: Locale; crumbs: Crumb[]; eyebrow?: string; title: string; lead?: string; actions?: ReactNode; badge?: ReactNode }) {
+/** gradTitle: the title in the brand gradient (violet → cyan), like the home headline. */
+export function PageHero(p: { locale: Locale; crumbs: Crumb[]; eyebrow?: string; title: string; lead?: string; actions?: ReactNode; badge?: ReactNode; gradTitle?: boolean }) {
   const ld = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: p.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.path !== undefined ? { item: absolute(href(p.locale, c.path)) } : {}) })),
@@ -40,7 +41,7 @@ export function PageHero(p: { locale: Locale; crumbs: Crumb[]; eyebrow?: string;
         </nav>
         {p.badge}
         {p.eyebrow && <p className="eyebrow">{p.eyebrow}</p>}
-        <h1>{p.title}</h1>
+        <h1>{p.gradTitle ? <span className="grad">{p.title}</span> : p.title}</h1>
         {p.lead && <p className="lead">{p.lead}</p>}
         {p.actions && <div className="actions">{p.actions}</div>}
       </div>

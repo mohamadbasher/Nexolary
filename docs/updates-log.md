@@ -11,6 +11,14 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-24 — About page title in the brand colours (not live yet)
+- **Changed:** the About page title (“About Nexolary” / «عن Nexolary» / «אודות Nexolary») is now in the brand gradient, violet → cyan, like the home headline. It was plain white.
+- **Added:** a `gradTitle` option on the page title block, so other pages can use the same look later if wanted. Only the About page uses it now.
+- **Checked:**
+  - Screenshots: English and Arabic on desktop, Hebrew on a phone.
+  - 50 browser tests pass (11 demo tests still paused). The layout sweep passes with 0 problems.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-23 — Demos hidden while they are reworked (not live yet)
 The owner asked to hide the demos until the work on them is finished. One switch controls everything: `DEMOS_VISIBLE` in `lib/features.ts` (now `false`).
 - **Removed while hidden:**
