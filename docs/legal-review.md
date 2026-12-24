@@ -1,6 +1,8 @@
 # Legal pages — review status (2026-12-24)
 
-**Status: HOLD — not ready to publish.** `npm run check:legal` lists 25 open items. Nothing is deployed.
+**Status: HOLD — not ready to publish.** `npm run check:legal` lists 25 open items.
+
+**Live anyway since 2026-12-24 at 23:41, at the owner's request (to test on an iPhone).** The pages show the draft banner and "Not confirmed yet" markers. The P09 mismatch (counting is still on by default) is live until the owner decides.
 
 The owner supplied a legal package on 2026-12-24 with new texts for the privacy notice, website terms and accessibility statement, in Arabic, Hebrew and English. The three legal pages on branch `rebuild-v2` now use those texts word for word. The package's private review files, owner worksheet and PDFs were not copied into this repository, because the repository is public.
 

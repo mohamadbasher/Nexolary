@@ -7,9 +7,27 @@ Every change to the Nexolary site, newest first.
 - Ideas the owner saved for later go in [future-notes.md](future-notes.md). Remove an idea from there once it is done, and record it here.
 - The reasons behind design and product choices are in [decisions.md](decisions.md).
 
-**Live status:** nexolary.com serves the new site (v2) since 2026-12-22. Later changes are on branch `rebuild-v2` and go live only with the owner's yes (see [release.md](release.md)). Each entry says whether it is live.
+**Live status:** nexolary.com serves the new site (v2) since 2026-12-22. The latest deploy was on 2026-12-24 at 23:41 and includes every entry up to and including the legal pages one. Later changes are on branch `rebuild-v2` and go live only with the owner's yes (see [release.md](release.md)). Entries written before a deploy may still say "not live yet"; the deploy entry says what went live.
 
 ---
+
+## 2026-12-24 — Deployed to nexolary.com (owner's request, to test on an iPhone)
+- **Live now** (Vercel production deployment `nexolary-du04xn6o0`, 23:41), all from branch `rebuild-v2` at commit `4535e11`:
+  - Services menu click opens the Services page, and the Services page redesign
+  - Full language review in all three languages
+  - Coloured lines between service groups
+  - Industries menu click opens the Industries page, and the Industries page redesign
+  - New-business headlines and intros on the four service pages, and "Online shops"
+  - Demos hidden (/demos answers 404)
+  - Brand-gradient titles on About, Services, Industries and Our process
+  - About page with the owner's text and four cards (founder section still hidden)
+  - Legal pages from the owner's legal package
+- **Owner's choice:** the legal pages went live while `npm run check:legal` still says HOLD. They show the draft banner and "Not confirmed yet" markers.
+- **Owner's choice:** the owner chose not to change visit counting or the marketing box for now. The new privacy notice says counting is off by default, but on the site it is still on. See [legal-review.md](legal-review.md).
+- **Checked after deploy:** Hebrew home, English About, Arabic Services, Hebrew Industries and the three legal pages answer 200; /en/demos answers 404. The new About text and privacy tables are visible on nexolary.com.
+- **No database change** was needed.
+- **Rollback:** promote the previous production deployment in Vercel.
+- **Branch `main`** on GitHub was not changed and is behind what is live.
 
 ## 2026-12-24 — Legal pages rebuilt from the owner's legal package (not live yet, release on HOLD)
 - **Changed:** the privacy notice, website terms of use and accessibility statement now use the owner's new texts, word for word, in Arabic, Hebrew and English.

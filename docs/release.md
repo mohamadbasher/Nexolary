@@ -1,6 +1,6 @@
 # Release steps (owner) — NOT done; every step needs the owner's go-ahead
 
-Nothing from `rebuild-v2` is deployed. nexolary.com still serves the old site.
+nexolary.com serves v2 since 2026-12-22; the latest deploy was on 2026-12-24 (see the updates log). Every new deploy still needs the owner's explicit yes.
 
 ## 1. Before anything
 - [ ] Approve copy in all three languages (native-speaker read of `ar` and `he`).
