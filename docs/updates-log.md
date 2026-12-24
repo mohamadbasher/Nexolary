@@ -27,7 +27,7 @@ Every change to the Nexolary site, newest first.
 - **Checked after deploy:** Hebrew home, English About, Arabic Services, Hebrew Industries and the three legal pages answer 200; /en/demos answers 404. The new About text and privacy tables are visible on nexolary.com.
 - **No database change** was needed.
 - **Rollback:** promote the previous production deployment in Vercel.
-- **Branch `main`** on GitHub was not changed and is behind what is live.
+- **Branch `main`** on GitHub was moved up to match what is live (commit `04ea237`), on the owner's yes.
 
 ## 2026-12-24 — Legal pages rebuilt from the owner's legal package (not live yet, release on HOLD)
 - **Changed:** the privacy notice, website terms of use and accessibility statement now use the owner's new texts, word for word, in Arabic, Hebrew and English.
