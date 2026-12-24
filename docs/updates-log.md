@@ -11,6 +11,29 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-24 — Legal pages rebuilt from the owner's legal package (not live yet, release on HOLD)
+- **Changed:** the privacy notice, website terms of use and accessibility statement now use the owner's new texts, word for word, in Arabic, Hebrew and English.
+  - Privacy: 6 groups, 24 items. Terms: 4 groups, 16 items. Accessibility: 2 groups, 8 items.
+  - Group titles are H2 and items are H3. Internal ids are never shown.
+- **Added:** an operator card at the top of each page (legal name, status, country, registration, address, email, phone, dates). Every fact not confirmed yet shows "Not confirmed yet"; the email and phone are real links.
+- **Added:** a browser-storage table on the privacy page, checked against the code. It lists five first-party, essential items, with a button that opens Privacy settings.
+- **Added:** short "will be added once confirmed" notes where the package wants tables that need the owner's and counsel's facts: processing, recipients and transfers, retention, rights, review scope, premises or remote service.
+- **Added:** "See:" links from items to the table, control or page they mention.
+- **Added:** `content/legal/facts.ts`, the one place for approved public facts.
+- **Added:** `npm run check:legal`, a release check that prints HOLD while any fact is missing or a placeholder, or the site does not match the text. Today: HOLD, 25 items. It is a required step in [release.md](release.md); it does not run inside the build.
+- **Removed:** the old short legal texts from `content/en.ts`, `he.ts` and `ar.ts`. Only the draft-banner line stays there.
+- **Not changed (outside the permission given):** the enquiry form, Privacy settings dialog, footer, WhatsApp links, demos and every other page.
+- **Found:** two places where the new text and the site disagree. Both need the owner's permission to fix in code:
+  - P09 says visit counting is off by default; today it is on.
+  - P12 expects marketing to stay hidden until approved; today the form shows the box.
+  - Details in [legal-review.md](legal-review.md).
+- **Checked:**
+  - Screenshots: English privacy and Hebrew terms on desktop; Arabic accessibility and privacy on a phone.
+  - 11 new browser tests cover the nine pages: one H1, headings, lang/dir, no ids, left-to-right links, canonical and alternates, storage table, settings button, same route on language switch, no sideways scroll on a phone.
+  - 6 new unit tests.
+  - 62 browser tests pass (11 demo tests still paused); 98 unit tests pass; the layout sweep passes with 0 problems.
+- **Not live:** on GitHub branch `rebuild-v2` only. The legal pages must not be published until `npm run check:legal` prints READY.
+
 ## 2026-12-24 — About page: the owner's text, four principle cards, “Meet the founder” ready (not live yet)
 - **Changed:** the About text is now the owner's own text (supplied 2026-12-24), in English, Hebrew and Arabic:
   - The first paragraph is under the title and is also the page's search description.

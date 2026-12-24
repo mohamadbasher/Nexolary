@@ -12,3 +12,4 @@
 10. Whether to run ads; if so, which campaign pages and which consent wording.
 11. Founder section on About (“Meet the founder”, heading ready since 2026-12-24): a professional photo, name, role and a short story (2–3 sentences) about why you founded Nexolary. One language is enough; it is translated into the other two. Fills `content/team.ts`; hidden until then.
 12. Confirm the reply promise “we reply within one business day” can be kept.
+13. Legal pages (package received 2026-12-24): operator details, controller, privacy contact, accessibility arrangements, providers, retention periods, marketing and markets. The full list is in [legal-review.md](legal-review.md) under “Facts needed from the owner”; the answers fill `content/legal/facts.ts`.

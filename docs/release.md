@@ -7,6 +7,7 @@ Nothing from `rebuild-v2` is deployed. nexolary.com still serves the old site.
 - [ ] Confirm the contact email / phone / WhatsApp shown on the site.
 - [ ] Approve or replace the proposed logo.
 - [ ] Have the privacy, terms and accessibility drafts reviewed, then remove the draft banners.
+- [ ] `npm run check:legal` prints **READY** (it blocks while legal facts are missing or the site does not match the texts — see `docs/legal-review.md`). Do not deploy the new legal pages while it prints HOLD.
 - [ ] Decide which markets accept enquiries (`content/markets.ts`).
 
 ## 2. Infrastructure (owner creates these, values never go in chat or git)

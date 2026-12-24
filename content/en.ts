@@ -738,36 +738,6 @@ const en: Dict = {
   },
   legal: {
     draft: "Draft for owner and legal review. This text is not final.",
-    privacy: {
-      title: "Privacy notice",
-      sections: [
-        { h: "Who we are", p: "This website is operated by Nexolary. Contact us about privacy at info@nexolary.com. The registered operating entity will be added after review." },
-        { h: "What we collect", p: "When you send an enquiry we collect the details you enter: your name, market, the service you chose, your preferred contact method and the details we need to reach you, and anything you write. We also keep a technical record needed to protect the form from abuse, stored as a one-way code rather than your address." },
-        { h: "Why we use it", p: "To reply to your enquiry and prepare a proposal if you ask for one. We send marketing updates only if you tick the separate, optional box, and only through the channel you chose." },
-        { h: "Usage statistics", p: "We count visits anonymously: which pages and home-page sections are viewed, which contact buttons are clicked, the device type (phone, tablet or desktop) and the kind of site a visitor came from (for example a search engine or a social network). No cookies are used, and no names, contact details, messages or IP addresses are stored. You can turn counting off in Privacy settings, and browsers that send a Do Not Track or Global Privacy Control signal are never counted." },
-        { h: "Who processes it", p: "Our hosting and email providers process data on our behalf. The final list of processors and where data is stored will be published after review." },
-        { h: "How long we keep it", p: "We keep enquiry details only as long as needed to handle the request and any resulting agreement. Retention periods per category are being finalised." },
-        { h: "Your rights", p: "You can ask to see, correct or delete your details, or withdraw marketing permission, by writing to info@nexolary.com." },
-      ],
-    },
-    terms: {
-      title: "Terms of use",
-      sections: [
-        { h: "Information on this site", p: "Pages describe our services in general. They are not an offer. A project starts only with a written proposal signed by both sides." },
-        { h: "Demos", p: "All demos use fictional records. Nothing you do in a demo creates an order, booking, payment or message." },
-        { h: "Intellectual property", p: "The site content and the Nexolary name and mark belong to Nexolary. Product names mentioned belong to their owners. References to these products do not imply a partnership." },
-        { h: "Contact", p: "Questions about these terms: info@nexolary.com." },
-      ],
-    },
-    accessibility: {
-      title: "Accessibility statement",
-      sections: [
-        { h: "Our goal", p: "We aim to meet WCAG 2.2 level AA across the site in Arabic, Hebrew and English." },
-        { h: "What we did", p: "Keyboard navigation, visible focus, skip links, labelled form fields, error summaries, reduced motion support and right-to-left and left-to-right layouts. Pages were checked with automated tools and keyboard tests." },
-        { h: "Known limitations", p: "The interactive demos are complex widgets. They work with a keyboard, but a full review with screen reader users has not been completed yet." },
-        { h: "Contact", p: "If you have trouble using the site, email us at info@nexolary.com. We'll help you and address the issue. The accessibility coordinator's details will be added after review." },
-      ],
-    },
   },
   notFound: { title: "Page not found", text: "This address doesn't exist or has moved.", home: "Go to the home page" },
   error: { title: "Something went wrong", text: "The page could not load. Your data was not affected.", retry: "Try again" },

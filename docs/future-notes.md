@@ -48,3 +48,16 @@ The owner's main target: people starting a new business, or wanting an iOS/Andro
   - On the wholesale service page, the demo summary and the “In this demo” note say nearly the same thing.
   - The accessibility statement says a full screen-reader review of the demos has not been done.
 - **Legal pages:** privacy and accessibility still mention the demos. Decide at the lawyer review whether to keep that while they are hidden.
+
+## 6. Legal pages — finish the owner's legal package (saved 2026-12-24)
+The new texts are on the three legal pages, word for word in all three languages (`content/legal/`). Still open, each waiting for the owner:
+- **Facts:** operator, controller, contacts, dates, accessibility arrangements, providers, retention, markets. They go in `content/legal/facts.ts`. The list is in [legal-review.md](legal-review.md).
+- **Permission for the parts outside the legal pages:**
+  - visit counting off by default, plus the new Privacy settings texts
+  - the enquiry-form notices and hiding the marketing box
+  - a note before WhatsApp links
+  - demo notes
+  - footer link names
+  - deletion jobs
+- **Release:** `npm run check:legal` must print READY before these pages go live. Remember that `rebuild-v2` also carries the other pending changes.
+
