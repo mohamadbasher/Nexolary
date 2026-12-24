@@ -26,7 +26,7 @@ export default async function ServicesIndex({ params }: P) {
   return (
     <>
       <PageHero
-        locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.servicesPage.title }]} title={d.servicesPage.title} lead={d.servicesPage.intro}
+        locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.servicesPage.title }]} title={d.servicesPage.title} lead={d.servicesPage.intro} gradTitle
         actions={
           <ul className="jump-pills" aria-label={d.servicesPage.title}>
             {GROUP_ORDER.map((_, gi) => {

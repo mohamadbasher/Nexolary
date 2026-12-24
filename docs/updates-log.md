@@ -11,6 +11,14 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-24 — Services, Industries and Our process titles in the brand colours (not live yet)
+- **Changed:** the page titles of Services, Industries and Our process now use the same violet → cyan gradient as the About page and the home headline. All three languages.
+- **Not changed:** single service pages, single industry pages, Contact and the legal pages keep the white title.
+- **Checked:**
+  - Screenshots: English Services, Hebrew Industries and Arabic Our process on desktop; Arabic Services on a phone.
+  - 50 browser tests pass (11 demo tests still paused). The layout sweep passes with 0 problems.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-24 — About page title in the brand colours (not live yet)
 - **Changed:** the About page title (“About Nexolary” / «عن Nexolary» / «אודות Nexolary») is now in the brand gradient, violet → cyan, like the home headline. It was plain white.
 - **Added:** a `gradTitle` option on the page title block, so other pages can use the same look later if wanted. Only the About page uses it now.

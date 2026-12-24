@@ -22,7 +22,7 @@ export default async function Process({ params }: P) {
   const p = d.process;
   return (
     <>
-      <PageHero locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.nav.process }]} title={p.title} lead={p.intro} />
+      <PageHero locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.nav.process }]} title={p.title} lead={p.intro} gradTitle />
       <section className="section">
         <div className="container" style={{ display: "grid", gap: 56 }}>
           <Timeline steps={p.steps} />

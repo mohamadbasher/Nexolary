@@ -28,7 +28,7 @@ export default async function IndustriesIndex({ params }: P) {
   return (
     <>
       <PageHero
-        locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.industriesPage.title }]} title={d.industriesPage.title} lead={d.industriesPage.intro}
+        locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.industriesPage.title }]} title={d.industriesPage.title} lead={d.industriesPage.intro} gradTitle
         actions={
           <ul className="jump-pills" aria-label={d.industriesPage.title}>
             {INDUSTRIES.map((i) => {
