@@ -190,3 +190,19 @@ test("mobile drawer: services and industries are accordions", async ({ page }) =
   await expect(page).toHaveURL(/\/he\/services\/mobile$/);
   await expect(page.locator("dialog.drawer")).toBeHidden();
 });
+
+test("about page: the owner's story, four principle cards, founder block hidden until real details", async ({ page }) => {
+  for (const loc of ["en", "he", "ar"]) {
+    await desktop(page, `/${loc}/about`);
+    await expect(page.locator("h1 .grad")).toHaveCount(1);
+    await expect(page.locator(".about-story p")).toHaveCount(4);
+    const cards = page.locator(".about-values > li");
+    await expect(cards).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      await expect(cards.nth(i).locator(".icon-tile svg")).toHaveCount(1);
+      await expect(cards.nth(i).locator("h3")).not.toBeEmpty();
+    }
+    await expect(page.locator(".founder")).toHaveCount(0);
+  }
+  await expect(page.locator(".about-values h3").first()).toHaveText("حلول مخصّصة");
+});

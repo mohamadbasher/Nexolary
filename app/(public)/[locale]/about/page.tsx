@@ -7,10 +7,13 @@ import { DEMOS_VISIBLE } from "@/lib/features";
 import { getDict } from "@/content";
 import { pageMetadata } from "@/lib/seo";
 import { CtaBand, PageHero } from "@/ui/blocks";
-import { IconArrow, IconCheck, IconClose } from "@/ui/icons";
+import { IconArrow, IconCheck, IconClose, IconFlow, IconGlobe, IconKey, IconTrend } from "@/ui/icons";
 import { FOUNDER } from "@/content/team";
 
 type P = { params: Promise<{ locale: string }> };
+
+/** One icon per principle card, in the order of about.values. */
+const VALUE_ICONS = [IconFlow, IconGlobe, IconKey, IconTrend];
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params;
@@ -29,17 +32,28 @@ export default async function About({ params }: P) {
       <PageHero locale={locale} crumbs={[{ label: d.nav.home, path: "" }, { label: d.nav.about }]} title={a.title} lead={a.intro} gradTitle />
       <section className="section">
         <div className="container" style={{ display: "grid", gap: 56 }}>
-          <div className="prose" style={{ maxWidth: 760 }}>
-            <p className="lead" style={{ color: "var(--ink)" }}>{a.p1}</p>
-            <p className="lead">{a.p2}</p>
+          <div className="prose about-story">
+            {a.story.map((p, i) => <p key={i} className="lead" style={i === 0 ? { color: "var(--ink)" } : undefined}>{p}</p>)}
+          </div>
+          <div>
+            <h2 className="sr-only">{a.valuesTitle}</h2>
+            <ul className="grid grid-4 about-values">
+              {a.values.map((v, i) => {
+                const Icon = VALUE_ICONS[i % VALUE_ICONS.length];
+                return <li className="card" key={v.t}><span className="icon-tile"><Icon size={22} /></span><h3>{v.t}</h3><p>{v.d}</p></li>;
+              })}
+            </ul>
           </div>
           {FOUNDER && (
-            <div className="card founder">
-              <Image src={FOUNDER.photo} alt={FOUNDER.name[locale]} width={180} height={180} />
-              <div>
-                <h2 style={{ fontSize: "1.6rem" }}>{FOUNDER.name[locale]}</h2>
-                <p className="role">{FOUNDER.role[locale]}</p>
-                <p className="bio">{FOUNDER.bio[locale]}</p>
+            <div>
+              <h2 style={{ marginBottom: 24 }}>{a.founderTitle}</h2>
+              <div className="card founder">
+                <Image src={FOUNDER.photo} alt={FOUNDER.name[locale]} width={180} height={180} />
+                <div>
+                  <h3 style={{ fontSize: "1.6rem" }}>{FOUNDER.name[locale]}</h3>
+                  <p className="role">{FOUNDER.role[locale]}</p>
+                  <p className="bio">{FOUNDER.bio[locale]}</p>
+                </div>
               </div>
             </div>
           )}

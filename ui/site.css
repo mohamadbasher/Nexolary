@@ -910,6 +910,11 @@ html[lang="ar"] .ba h3, html[lang="he"] .ba h3 { text-transform: none; letter-sp
 }
 .tags a:hover, .tags a:focus-visible { color: #07070f; background: var(--grad) padding-box, var(--grad) border-box; transform: translateY(-1px); box-shadow: 0 8px 22px -10px rgb(124 92 255 / 85%); }
 
+/* About: the story paragraphs and the four principle cards */
+.about-story { display: grid; gap: var(--s4); }
+.about-values { list-style: none; margin: 0; padding: 0; }
+.about-values h3 { font-size: 1.12rem; }
+
 /* About: founder */
 .founder { display: grid; gap: var(--s5); align-items: center; padding: var(--s6); border-radius: var(--r-xl); }
 @media (min-width: 760px) { .founder { grid-template-columns: 180px minmax(0, 1fr); gap: var(--s6); } }

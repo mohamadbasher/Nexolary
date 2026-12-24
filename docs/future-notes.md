@@ -28,7 +28,7 @@ The owner's main target: people starting a new business, or wanting an iOS/Andro
   - Keep the other five lower down.
 - **Answer “how much and how long?” without prices:** a short “How it works” box on those pages: call → written proposal with scope, cost and timeline → first version → launch. Saying the first call is free is the owner's decision.
 - **“Don't see your industry?” line** under the industry pills, linking to the contact form.
-- **Wording:** other text still says “online store(s)” (group description, retail industry). Align it with the new “Online shops” name if wanted.
+- **Wording:** other text still says “online store(s)” (group description, retail industry, the About “What we do” list). Align it with the new “Online shops” name if wanted.
 - **Proof:** see note 1. For app buyers, the live Dal app is the strongest proof.
 
 ## 5. Demos — hidden until the rework is done (saved 2026-12-23)

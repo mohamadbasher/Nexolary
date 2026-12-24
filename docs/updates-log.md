@@ -11,6 +11,26 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-24 — About page: the owner's text, four principle cards, “Meet the founder” ready (not live yet)
+- **Changed:** the About text is now the owner's own text (supplied 2026-12-24), in English, Hebrew and Arabic:
+  - The first paragraph is under the title and is also the page's search description.
+  - Four paragraphs follow: technology that adapts to your business; from a restaurant menu to a full ERP; three languages and transparent scopes; a long-term partner.
+- **Small wording choices:** “e-commerce platforms” became “online shops”, to match the services menu. Card titles use the site's sentence case. Curly apostrophes became straight ones.
+- **Removed:** the two old About paragraphs (“We focus on the work between the first enquiry and final delivery…” and the languages and ownership paragraph). Their points are covered by the new text.
+- **Added:** four cards under the text, each with an icon:
+  - Tailored solutions (workflow icon)
+  - Multilingual support (globe)
+  - Ownership and transparency (key)
+  - Built to scale (growth arrow)
+  - They have a screen-reader heading “Our principles”.
+- **Added:** a “Meet the founder” heading (he «מי עומד מאחורי Nexolary», ar «من يقف وراء Nexolary») above the founder card. It stays hidden, like the card, until `content/team.ts` has the real photo, name, role and story ([owner-inputs.md](owner-inputs.md) #11).
+- **Not changed:** “What we do / What we don't do”, “Roles on a project” and the closing box stay below the cards.
+- **Checked:**
+  - Screenshots: English and Hebrew on desktop, Arabic on a phone. No sideways scrolling.
+  - A new browser test checks the 4 paragraphs and 4 cards in each language, and that the founder block stays hidden.
+  - 51 browser tests pass (11 demo tests still paused). 92 unit tests pass. The layout sweep passes with 0 problems.
+- **Not live:** on GitHub branch `rebuild-v2` only; nexolary.com changes after the owner's yes.
+
 ## 2026-12-24 — Services, Industries and Our process titles in the brand colours (not live yet)
 - **Changed:** the page titles of Services, Industries and Our process now use the same violet → cyan gradient as the About page and the home headline. All three languages.
 - **Not changed:** single service pages, single industry pages, Contact and the legal pages keep the white title.

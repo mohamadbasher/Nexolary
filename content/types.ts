@@ -85,7 +85,8 @@ export type Dict = {
   };
   process: { title: string; intro: string; steps: { t: string; d: string }[]; ownershipTitle: string; ownership: { t: string; d: string }[] };
   about: {
-    title: string; intro: string; p1: string; p2: string; doTitle: string; doList: string[];
+    title: string; intro: string; story: string[]; valuesTitle: string; values: { t: string; d: string }[];
+    founderTitle: string; doTitle: string; doList: string[];
     dontTitle: string; dontList: string[]; rolesTitle: string; roles: { t: string; d: string }[];
   };
   servicesPage: { title: string; intro: string };

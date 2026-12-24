@@ -116,9 +116,21 @@ const en: Dict = {
   },
   about: {
     title: "About Nexolary",
-    intro: "Nexolary is a software studio that builds websites, apps and business systems for companies in Israel and the Gulf.",
-    p1: "We focus on the work between the first enquiry and final delivery. Handling requests, managing approvals, tracking stock and following up with customers can take up much of your team's time. Each system is designed around how your team actually works.",
-    p2: "We work in Arabic, Hebrew and English, keep you in control of your accounts and data, and state clearly what a project includes and what it does not.",
+    intro: "At Nexolary, we build websites, online shops, mobile applications and custom business software for businesses of all sizes across Israel and the Gulf.",
+    story: [
+      "We believe technology should adapt to your business. That's why every project starts with understanding your goals, your challenges and the way your team works.",
+      "From a restaurant's digital menu to a fully integrated ERP system connecting sales, inventory, employees and customers, we design solutions that simplify daily operations and support long-term growth.",
+      "We work in Arabic, Hebrew and English, with clear communication and transparent project scopes. You always remain in control of your accounts and data.",
+      "Our goal is to become a long-term technology partner you can rely on as your business evolves.",
+    ],
+    valuesTitle: "Our principles",
+    values: [
+      { t: "Tailored solutions", d: "Each project is planned around your goals and the way your team works." },
+      { t: "Multilingual support", d: "We work with you in Arabic, Hebrew and English, from the first meeting to delivery." },
+      { t: "Ownership and transparency", d: "Accounts and data stay in your name, and every scope says clearly what is included and what is not." },
+      { t: "Built to scale", d: "Systems planned so new users, features and branches can be added as your business grows." },
+    ],
+    founderTitle: "Meet the founder",
     doTitle: "What we do",
     doList: [
       "Websites, online stores and portals",

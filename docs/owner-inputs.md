@@ -10,5 +10,5 @@
 8. Approval + accounts for: managed Postgres, Resend (or other mail), Vercel cron.
 9. Who gets staff access, and with which role (owner / sales / editor / analyst).
 10. Whether to run ads; if so, which campaign pages and which consent wording.
-11. Founder section on About: a photo, name, role and 2–3 sentences in Hebrew, Arabic and English (fills `content/team.ts`; hidden until then).
+11. Founder section on About (“Meet the founder”, heading ready since 2026-12-24): a professional photo, name, role and a short story (2–3 sentences) about why you founded Nexolary. One language is enough; it is translated into the other two. Fills `content/team.ts`; hidden until then.
 12. Confirm the reply promise “we reply within one business day” can be kept.
