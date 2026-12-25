@@ -7,9 +7,17 @@ Every change to the Nexolary site, newest first.
 - Ideas the owner saved for later go in [future-notes.md](future-notes.md). Remove an idea from there once it is done, and record it here.
 - The reasons behind design and product choices are in [decisions.md](decisions.md).
 
-**Live status:** nexolary.com serves the new site (v2) since 2026-12-22. The latest deploy was on 2026-12-24 at 23:41 and includes every entry up to and including the legal pages one. Later changes are on branch `rebuild-v2` and go live only with the owner's yes (see [release.md](release.md)). Entries written before a deploy may still say "not live yet"; the deploy entry says what went live.
+**Live status:** nexolary.com serves the new site (v2) since 2026-12-22. The latest deploy was on 2026-12-25 and includes every entry up to and including the "Site operator" box one. Later changes are on branch `rebuild-v2` and go live only with the owner's yes (see [release.md](release.md)). Entries written before a deploy may still say "not live yet"; the deploy entry says what went live.
 
 ---
+
+## 2026-12-25 — Deployed to nexolary.com (owner's yes)
+- **Live now** (Vercel production deployment `nexolary-710721940`), from branch `rebuild-v2` at commit `0e3b776`: the "Site operator" box with only Nexolary, email, phone and date, and the reworded P01 and T01.
+- **Checked after deploy:** Hebrew privacy, English terms, Arabic accessibility, Hebrew home and English About answer 200. The live pages show "Business name" and the new wording; "Legal name" and "Correspondence address" are gone.
+- The legal pages are still on HOLD (`npm run check:legal`: 15 open items) and keep the draft banner, as before.
+- **No database change** was needed.
+- **Rollback:** promote the previous production deployment (`nexolary-du04xn6o0`) in Vercel.
+- **Branch `main`** on GitHub is not moved yet; it changes only on the owner's yes.
 
 ## 2026-12-25 — Legal pages: "Site operator" box cut down to the business name, email, phone and date (not live yet)
 - **Owner's decision:** no personal or registration details on the public site. The site only takes enquiries; contracts and invoices carry the legal details privately.
@@ -21,7 +29,7 @@ Every change to the Nexolary site, newest first.
 - **Changed:** the release check no longer asks for the removed details. `npm run check:legal` now lists 15 open items instead of 25 (still HOLD).
 - **Tests:** a unit test and a browser test check that the box shows only the business name, email, phone and date.
 - **Checks:** tsc, eslint, vitest 99 passed, Playwright 62 passed (11 skipped, paused demo tests), sweep 189 checks with 0 problems.
-- **Not live yet.** Goes live only with the owner's yes.
+- **Live since 2026-12-25** (see the deploy entry above).
 
 ## 2026-12-24 — Deployed to nexolary.com (owner's request, to test on an iPhone)
 - **Live now** (Vercel production deployment `nexolary-du04xn6o0`, 23:41), all from branch `rebuild-v2` at commit `4535e11`:
