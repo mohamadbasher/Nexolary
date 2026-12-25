@@ -83,7 +83,9 @@ function textOf(v: Text, locale: Locale): string | null {
 
 function formatDate(v: string, locale: Locale): string {
   const d = new Date(`${v}T12:00:00Z`);
-  return Number.isNaN(d.getTime()) ? v : new Intl.DateTimeFormat(`${locale}-u-nu-latn`, { dateStyle: "long", timeZone: "UTC" }).format(d);
+  // English pages use British English, so the day comes first (1 February 2025).
+  const tag = locale === "en" ? "en-GB" : locale;
+  return Number.isNaN(d.getTime()) ? v : new Intl.DateTimeFormat(`${tag}-u-nu-latn`, { dateStyle: "long", timeZone: "UTC" }).format(d);
 }
 
 /** A row with a ready value (a link, for instance). */

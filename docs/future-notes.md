@@ -51,7 +51,7 @@ The owner's main target: people starting a new business, or wanting an iOS/Andro
 
 ## 6. Legal pages — finish the owner's legal package (saved 2026-12-24)
 The new texts are on the three legal pages, word for word in all three languages (`content/legal/`). Still open, each waiting for the owner:
-- **Facts:** contacts, dates, accessibility arrangements, providers, retention, markets. No personal or registration details: the "Site operator" box shows only Nexolary, the email, the phone and the date (owner decision 2026-12-25). They go in `content/legal/facts.ts`. The list is in [legal-review.md](legal-review.md).
+- **Facts:** contacts, accessibility arrangements, providers, retention, markets. No personal or registration details: the "Site operator" box shows only Nexolary, the email, the phone and the date (owner decision 2026-12-25). They go in `content/legal/facts.ts`. The list is in [legal-review.md](legal-review.md).
 - **Permission for the parts outside the legal pages:**
   - visit counting off by default, plus the new Privacy settings texts
   - the enquiry-form notices and hiding the marketing box

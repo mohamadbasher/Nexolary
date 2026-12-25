@@ -35,9 +35,10 @@ export const LEGAL_FACTS = {
 
   /** Real approved dates (YYYY-MM-DD) and versions. Never the build date. */
   dates: {
-    privacy: { version: null as Text, effective: null as Text },
-    terms: { version: null as Text, effective: null as Text },
-    accessibility: { lastUpdated: null as Text },
+    // Owner's date, given 2026-12-25: effective 1 February 2025 (1/2/2025), version 1.0.
+    privacy: { version: "1.0" as Text, effective: "2025-02-01" as Text },
+    terms: { version: "1.0" as Text, effective: "2025-02-01" as Text },
+    accessibility: { lastUpdated: "2025-02-01" as Text },
   },
 
   /**

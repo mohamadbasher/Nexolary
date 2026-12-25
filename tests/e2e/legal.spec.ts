@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { getLegal } from "../../content/legal";
+import { LEGAL_FACTS } from "../../content/legal/facts";
 
 /** The three legal pages in three languages, built from the owner's legal package (content/legal/). */
 const KINDS = ["privacy", "terms", "accessibility"] as const;
@@ -35,9 +36,13 @@ for (const locale of LOCALES) {
       // Same document in the other languages (canonical + alternates).
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/${locale}/${kind}$`));
       for (const l of LOCALES) await expect(page.locator(`link[rel="alternate"][hreflang="${l}"]`)).toHaveAttribute("href", new RegExp(`/${l}/${kind}$`));
-      // Facts not confirmed yet keep the draft banner and a visible marker (the release check blocks publishing).
+      // The draft banner stays until the owner and counsel sign off (the release check blocks publishing).
       await expect(page.locator(".draft-banner")).toHaveCount(1);
-      await expect(page.locator(".legal-pending-mark").first()).toHaveText(getLegal(locale).pending);
+      // The date row shows the owner's date in the page language.
+      const iso = (kind === "accessibility" ? LEGAL_FACTS.dates.accessibility.lastUpdated : LEGAL_FACTS.dates[kind].effective) as string;
+      const shown = new Intl.DateTimeFormat(`${locale === "en" ? "en-GB" : locale}-u-nu-latn`, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+      await expect(page.locator(".legal-facts dd").last()).toContainText(shown);
+      await expect(page.locator(".legal-facts .legal-pending-mark")).toHaveCount(0);
     });
   }
 }

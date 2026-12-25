@@ -11,6 +11,14 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-25 — Legal pages: effective date 1 February 2025, version 1.0 (not live yet)
+- **Owner's decision:** the effective date of the privacy notice and the website terms is 1 February 2025 (the owner wrote 1/2/2025, day first), version 1.0. The accessibility statement's "last updated" uses the same date.
+- **Changed:** the date row in the "Site operator" box now shows the date in each language (he «1 בפברואר 2025 · 1.0», ar «1 فبراير 2025 · 1.0», en "1 February 2025 · 1.0") instead of "Not confirmed yet". The box has no "Not confirmed yet" markers left; the draft banner stays.
+- **Changed:** English legal pages show dates the British way, day first.
+- **Changed:** `npm run check:legal` now lists 10 open items instead of 15 (still HOLD): sign-off, contact cover, six tables, and the two behaviour items.
+- **Tests:** the browser test checks the date in each language. vitest 99 passed, Playwright 62 passed (11 skipped), sweep 189 checks with 0 problems.
+- **Not live yet.** Goes live only with the owner's yes.
+
 ## 2026-12-25 — Deployed to nexolary.com (owner's yes)
 - **Live now** (Vercel production deployment `nexolary-710721940`), from branch `rebuild-v2` at commit `0e3b776`: the "Site operator" box with only Nexolary, email, phone and date, and the reworded P01 and T01.
 - **Checked after deploy:** Hebrew privacy, English terms, Arabic accessibility, Hebrew home and English About answer 200. The live pages show "Business name" and the new wording; "Legal name" and "Correspondence address" are gone.

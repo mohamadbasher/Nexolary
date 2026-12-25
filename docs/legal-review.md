@@ -1,6 +1,6 @@
 # Legal pages — review status (updated 2026-12-25)
 
-**Status: HOLD — not ready to publish.** `npm run check:legal` lists 15 open items (25 before the operator box was cut down on 2026-12-25).
+**Status: HOLD — not ready to publish.** `npm run check:legal` lists 10 open items (25 before the operator box was cut down and the dates were set on 2026-12-25).
 
 **Live anyway since 2026-12-24 at 23:41, at the owner's request (to test on an iPhone).** The cut-down "Site operator" box went live on 2026-12-25. The pages show the draft banner and "Not confirmed yet" markers. The P09 mismatch (counting is still on by default) is live until the owner decides.
 
@@ -106,7 +106,7 @@ Not needed any more (owner decision 2026-12-25): legal name, business type, coun
 6. **Markets:** which markets may send commercial enquiries.
    - Today: Israel, the UAE and "Other" are open; Saudi Arabia, Bahrain, Kuwait, Qatar and Oman are closed.
    - The package warns about local trade and data laws in the Gulf. This is a decision for counsel; nothing was changed.
-7. **Dates:** effective dates and version numbers, set on the day of publication.
+7. ~~**Dates:**~~ done 2026-12-25: effective 1 February 2025, version 1.0 (owner's date). Change the date and raise the version whenever the texts change.
 
 ## Questions for counsel
 - Which law applies to the operator and each open market? Is registration or notification of the database needed?
