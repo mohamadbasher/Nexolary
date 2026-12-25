@@ -17,7 +17,7 @@ Every change to the Nexolary site, newest first.
 - The legal pages are still on HOLD (`npm run check:legal`: 15 open items) and keep the draft banner, as before.
 - **No database change** was needed.
 - **Rollback:** promote the previous production deployment (`nexolary-du04xn6o0`) in Vercel.
-- **Branch `main`** on GitHub is not moved yet; it changes only on the owner's yes.
+- **Branch `main`** on GitHub was moved up to match what is live (commit `763d7d7`), on the owner's yes.
 
 ## 2026-12-25 — Legal pages: "Site operator" box cut down to the business name, email, phone and date (not live yet)
 - **Owner's decision:** no personal or registration details on the public site. The site only takes enquiries; contracts and invoices carry the legal details privately.
