@@ -1,10 +1,12 @@
-# Legal pages — review status (2026-12-24)
+# Legal pages — review status (updated 2026-12-25)
 
-**Status: HOLD — not ready to publish.** `npm run check:legal` lists 25 open items.
+**Status: HOLD — not ready to publish.** `npm run check:legal` lists 15 open items (25 before the operator box was cut down on 2026-12-25).
 
 **Live anyway since 2026-12-24 at 23:41, at the owner's request (to test on an iPhone).** The pages show the draft banner and "Not confirmed yet" markers. The P09 mismatch (counting is still on by default) is live until the owner decides.
 
 The owner supplied a legal package on 2026-12-24 with new texts for the privacy notice, website terms and accessibility statement, in Arabic, Hebrew and English. The three legal pages on branch `rebuild-v2` now use those texts word for word. The package's private review files, owner worksheet and PDFs were not copied into this repository, because the repository is public.
+
+**Owner decision 2026-12-25 — no personal details in public.** The "Site operator" box shows only the business name (Nexolary), the public email and phone, and the date. These are no longer published or asked for: legal name, business type, country of registration, registration number, postal address, data controller, privacy contact, data protection officer, local representative and accessibility coordinator. The reason: the site only takes enquiries. Contracts, quotes and invoices carry the legal details privately, between the owner and each customer. Two sentences were reworded to match: P01 now says "Nexolary runs this site and is the data controller…" and T01 "Nexolary runs this site." (all three languages). Counsel should confirm this at the review.
 
 The owner allowed work on the legal pages only. The changes the package asks for on other parts of the site are listed below under "Waiting for the owner's permission".
 
@@ -12,12 +14,12 @@ The owner allowed work on the legal pages only. The changes the package asks for
 
 | Part | Where |
 |---|---|
-| Texts in three languages, from the package `copy/*.json`, word for word | `content/legal/en.ts`, `he.ts`, `ar.ts` |
-| Field labels from the package `fields.json` | same files, `fields` |
-| The one place for approved public facts (operator, dates, contacts, tables, behaviour flags) | `content/legal/facts.ts` |
-| Page layout: H1 title, H2 per group, H3 per item; operator card first; tables after P07, P11, P15, P18, P24, A04 and A08 | `ui/LegalPage.tsx` |
+| Texts in three languages, from the package `copy/*.json`, word for word except P01 and T01 (reworded 2026-12-25, see above) | `content/legal/en.ts`, `he.ts`, `ar.ts` |
+| Field labels from the package `fields.json` (labels for the removed rows dropped; "Business name" added) | same files, `fields` |
+| The one place for approved public facts (business name, contacts, dates, tables, behaviour flags) | `content/legal/facts.ts` |
+| Page layout: H1 title, H2 per group, H3 per item; "Site operator" box first (business name, email, phone, date); tables after P07, P11, P15, P18, P24, A04 and A08 | `ui/LegalPage.tsx` |
 | Release check: refuses blank, placeholder or unconfirmed facts, and a site that does not match the text | `lib/legal-release.ts`, `npm run check:legal` |
-| Tests | `tests/e2e/legal.spec.ts` (11), `tests/unit/legal.test.ts` (6) |
+| Tests | `tests/e2e/legal.spec.ts` (11), `tests/unit/legal.test.ts` (7) |
 
 ### Page details
 - Internal ids (P01, T01, A01…) are used only as anchors and insertion points. They are never shown.
@@ -85,39 +87,32 @@ These are parts of the package outside the legal pages:
 
 These fill `content/legal/facts.ts`.
 
-1. **Operator details:**
-   - legal name as registered, or the sole-trader name, that signs contracts
-   - business status
-   - country of registration
-   - business registration number, if the law requires it to be public
-   - a correspondence address you approve for publication
-2. **Controller:** who decides how website data is used — you, or a separate business.
-3. **Contact:** are info@nexolary.com and +972 52-995-0500 monitored? Who covers during absence? Is "we reply within one business day" realistic?
-4. **Privacy requests:** who handles them. Whether a data protection officer or a local representative is needed is a question for counsel.
-5. **Accessibility:**
+Not needed any more (owner decision 2026-12-25): legal name, business type, country, registration number, postal address, controller, privacy contact, data protection officer, local representative, accessibility coordinator.
+
+1. **Contact:** are info@nexolary.com and +972 52-995-0500 monitored? Who covers during absence? Is "we reply within one business day" realistic?
+2. **Accessibility:**
    - Do you receive the public at an office, or work remotely only?
-   - Number of employees, which decides whether an accessibility coordinator is required.
    - Date and scope of a real accessibility check.
-6. **Providers:** confirm hosting (Vercel) and database (Neon, Frankfurt).
+3. **Providers:** confirm hosting (Vercel) and database (Neon, Frankfurt).
    - Are enquiry emails turned on?
    - Who hosts the info@ mailbox?
    - Is any copy kept in a CRM, on a phone or with anyone else?
-7. **Retention:** how long each kind of record is kept. The package gives starting points for discussion only, not legal periods:
+4. **Retention:** how long each kind of record is kept. The package gives starting points for discussion only, not legal periods:
    - 24 hours for the anti-repeat code (already the case)
    - 90 days after an enquiry closes without a project
    - 30 days for ordinary request logs
    - a 14-day backup cycle
-8. **Marketing:** do you want it at all now? If not, the package recommends hiding the option.
-9. **Markets:** which markets may send commercial enquiries.
+5. **Marketing:** do you want it at all now? If not, the package recommends hiding the option.
+6. **Markets:** which markets may send commercial enquiries.
    - Today: Israel, the UAE and "Other" are open; Saudi Arabia, Bahrain, Kuwait, Qatar and Oman are closed.
    - The package warns about local trade and data laws in the Gulf. This is a decision for counsel; nothing was changed.
-10. **Dates:** effective dates and version numbers, set on the day of publication.
+7. **Dates:** effective dates and version numbers, set on the day of publication.
 
 ## Questions for counsel
 - Which law applies to the operator and each open market? Is registration or notification of the database needed?
 - What is the lawful basis per purpose and market? This is the processing table after P07.
 - Do transfers to Vercel (US) and any support access abroad need specific safeguards or consent?
-- Is a data protection officer, a representative or an accessibility coordinator required?
+- Is it enough to name only the business (Nexolary) with the public email and phone, without a legal name, registration number or address (owner decision 2026-12-25)? Is a data protection officer, a representative or an accessibility coordinator required? The site shows none today.
 - What are the complaint routes and rights per market? This is the table after P24.
 - Can the UAE remain open for commercial enquiries? What is needed before any Gulf market opens?
 - Final review of the three texts in all three languages before the draft banner is removed.

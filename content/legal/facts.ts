@@ -6,7 +6,12 @@
  * required fact is null, a placeholder, or a behaviour flag says the site does not match the text.
  *
  * Only enter facts the owner has confirmed for publication. Never enter an ID number, a home
- * address the owner has not approved, invented names or placeholder text.
+ * address, invented names or placeholder text.
+ *
+ * Owner decision 2026-12-25: the "Site operator" box shows only the business name (Nexolary), the
+ * public email and phone, and the date. No legal name, business type, registration number, postal
+ * address, data controller, privacy officer, local representative or accessibility coordinator is
+ * published. The site only takes enquiries; contracts and invoices carry the legal details privately.
  * This file has no imports so the release check can read it with plain Node.
  */
 export type Text = string | { en: string; he: string; ar: string } | null;
@@ -16,17 +21,8 @@ export const LEGAL_FACTS = {
   approved: false,
 
   operator: {
-    /** Name as registered, or the lawful sole-trader name, that signs contracts. */
-    legalName: null as Text,
-    /** e.g. sole trader / company — as registered. */
-    legalForm: null as Text,
-    registeredIn: null as Text,
-    /** Business identifier only where the law requires it to be public. Never a personal ID number. */
-    registration: null as Text,
-    /** Correspondence address the owner approved for publication. */
-    postalAddress: null as Text,
-    /** Who decides how website data is used, if not the operator above. null = not confirmed; "same" = the operator. */
-    controller: null as Text,
+    /** The business name shown in the "Site operator" box (the trading name, not a personal name). */
+    name: "Nexolary" as Text,
   },
 
   contact: {
@@ -37,25 +33,11 @@ export const LEGAL_FACTS = {
     monitored: false,
   },
 
-  privacy: {
-    /** Who receives privacy requests (role or team, e.g. "Privacy enquiries, Nexolary"). */
-    contact: null as Text,
-    /** Data protection officer, only if one is required or appointed. "not-required" once counsel confirms. */
-    officer: null as Text,
-    /** Local representative, only if required. "not-required" once counsel confirms. */
-    representative: null as Text,
-  },
-
   /** Real approved dates (YYYY-MM-DD) and versions. Never the build date. */
   dates: {
     privacy: { version: null as Text, effective: null as Text },
     terms: { version: null as Text, effective: null as Text },
     accessibility: { lastUpdated: null as Text },
-  },
-
-  accessibility: {
-    /** Coordinator's professional contact, or "not-required" once the duty is assessed. */
-    coordinator: null as Text,
   },
 
   /**

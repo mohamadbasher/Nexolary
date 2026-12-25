@@ -5,12 +5,11 @@ export type LegalKind = "privacy" | "terms" | "accessibility";
 
 /** Field labels from the owner's legal package (fields.json), used for the facts card and the tables. */
 export type LegalFields = Record<
-  | "operator" | "controller" | "legalName" | "legalForm" | "registeredIn" | "registration" | "postalContact"
-  | "businessEmail" | "businessPhone" | "privacyContact" | "officer" | "representative" | "effectiveDate" | "lastUpdated"
+  | "operator" | "businessName" | "businessEmail" | "businessPhone" | "effectiveDate" | "lastUpdated"
   | "processingRegister" | "market" | "source" | "data" | "purpose" | "lawfulGround" | "outsideOrigin" | "recipient"
   | "processingCountries" | "safeguards" | "browserInventory" | "storageKey" | "technology" | "provider" | "category"
   | "duration" | "starts" | "retentionRegister" | "endAction" | "exception" | "backups" | "settings" | "rightsRoutes"
-  | "accessContact" | "coordinator" | "contactMethods" | "premises" | "remoteHelp" | "reviewScope" | "limitations"
+  | "accessContact" | "contactMethods" | "premises" | "remoteHelp" | "reviewScope" | "limitations"
   | "privacy" | "terms" | "accessibility" | "close" | "necessaryOnly" | "enabled" | "disabled" | "send" | "withdraw" | "error",
   string
 >;

@@ -11,6 +11,18 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-25 — Legal pages: "Site operator" box cut down to the business name, email, phone and date (not live yet)
+- **Owner's decision:** no personal or registration details on the public site. The site only takes enquiries; contracts and invoices carry the legal details privately.
+- **Removed** from the box on the privacy, terms and accessibility pages: legal name, business type, country of registration, registration number, postal address, data controller, privacy contact, data protection officer, local representative and accessibility coordinator (also from the accessibility assistance block).
+- **Added:** a "Business name" row showing Nexolary (he «שם העסק», ar «الاسم التجاري»).
+- **Changed:** two sentences that pointed to "the operator named at the top of this page", in all three languages:
+  - P01 (privacy): now "Nexolary runs this site and is the data controller…", with "Our contact details are at the top of this page."
+  - T01 (terms): now "Nexolary runs this site."
+- **Changed:** the release check no longer asks for the removed details. `npm run check:legal` now lists 15 open items instead of 25 (still HOLD).
+- **Tests:** a unit test and a browser test check that the box shows only the business name, email, phone and date.
+- **Checks:** tsc, eslint, vitest 99 passed, Playwright 62 passed (11 skipped, paused demo tests), sweep 189 checks with 0 problems.
+- **Not live yet.** Goes live only with the owner's yes.
+
 ## 2026-12-24 — Deployed to nexolary.com (owner's request, to test on an iPhone)
 - **Live now** (Vercel production deployment `nexolary-du04xn6o0`, 23:41), all from branch `rebuild-v2` at commit `4535e11`:
   - Services menu click opens the Services page, and the Services page redesign

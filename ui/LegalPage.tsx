@@ -96,37 +96,24 @@ function row(label: string, node: ReactNode) {
   );
 }
 
-/** A row from content/legal/facts.ts: null shows the pending marker; "not-required" and "same" hide the row. */
+/** A row from content/legal/facts.ts: null shows the pending marker. */
 function factRow(label: string, v: Text, L: LegalContent, locale: Locale, opts: { date?: boolean; version?: Text } = {}) {
   const t = textOf(v, locale);
-  if (t === "not-required" || t === "same") return null;
   if (t === null) return row(label, <span className="legal-pending-mark">{L.pending}</span>);
   const version = textOf(opts.version ?? null, locale);
   return row(label, opts.date ? <span className="num">{formatDate(t, locale)}{version ? ` · ${version}` : ""}</span> : t);
 }
 
+/** The "Site operator" box: business name, public email and phone, and the date. Nothing personal (owner decision 2026-12-25). */
 function FactsCard({ kind, L, locale }: { kind: LegalKind; L: LegalContent; locale: Locale }) {
   const f = L.fields;
-  const o = LEGAL_FACTS.operator;
   const dates = LEGAL_FACTS.dates;
+  const name = textOf(LEGAL_FACTS.operator.name, locale);
   const rows = [
-    factRow(f.legalName, o.legalName, L, locale),
-    factRow(f.legalForm, o.legalForm, L, locale),
-    factRow(f.registeredIn, o.registeredIn, L, locale),
-    factRow(f.registration, o.registration, L, locale),
-    factRow(f.postalContact, o.postalAddress, L, locale),
+    name ? row(f.businessName, <bdi>{name}</bdi>) : factRow(f.businessName, null, L, locale),
     row(f.businessEmail, <Email />),
     row(f.businessPhone, <Phone />),
   ];
-  if (kind === "privacy") {
-    rows.push(
-      factRow(f.controller, o.controller, L, locale),
-      factRow(f.privacyContact, LEGAL_FACTS.privacy.contact, L, locale),
-      factRow(f.officer, LEGAL_FACTS.privacy.officer, L, locale),
-      factRow(f.representative, LEGAL_FACTS.privacy.representative, L, locale),
-    );
-  }
-  if (kind === "accessibility") rows.push(factRow(f.coordinator, LEGAL_FACTS.accessibility.coordinator, L, locale));
   if (kind === "privacy" || kind === "terms") rows.push(factRow(f.effectiveDate, dates[kind].effective, L, locale, { date: true, version: dates[kind].version }));
   else rows.push(factRow(f.lastUpdated, dates.accessibility.lastUpdated, L, locale, { date: true }));
   return (
@@ -166,7 +153,7 @@ function StorageTable({ L, rtl }: { L: LegalContent; rtl: boolean }) {
   );
 }
 
-function Assistance({ L, locale }: { L: LegalContent; locale: Locale }) {
+function Assistance({ L }: { L: LegalContent }) {
   const f = L.fields;
   return (
     <div className="legal-insert" id="assistance">
@@ -174,7 +161,6 @@ function Assistance({ L, locale }: { L: LegalContent; locale: Locale }) {
       <dl className="legal-dl">
         {row(f.businessEmail, <Email />)}
         {row(f.businessPhone, <Phone />)}
-        {factRow(f.coordinator, LEGAL_FACTS.accessibility.coordinator, L, locale)}
       </dl>
     </div>
   );
@@ -182,7 +168,7 @@ function Assistance({ L, locale }: { L: LegalContent; locale: Locale }) {
 
 function InsertBlock({ what, L, locale, rtl }: { what: Insert; L: LegalContent; locale: Locale; rtl: boolean }) {
   if (what === "storage") return <StorageTable L={L} rtl={rtl} />;
-  if (what === "assistance") return <Assistance L={L} locale={locale} />;
+  if (what === "assistance") return <Assistance L={L} />;
   const p = PENDING_TABLES[what];
   const value = textOf(LEGAL_FACTS.tables[p.fact], locale);
   return (

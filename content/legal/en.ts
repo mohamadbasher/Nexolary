@@ -15,7 +15,7 @@ const legal: LegalContent = {
           {
             "id": "P01",
             "heading": "What this notice covers",
-            "text": "This notice covers visits to Nexolary, the interactive demos and enquiries about our services, including by phone, email and WhatsApp. The operator named at the top of this page is the data controller. It decides how and why the site processes personal information."
+            "text": "This notice covers visits to Nexolary, the interactive demos and enquiries about our services, including by phone, email and WhatsApp. Nexolary runs this site and is the data controller: we decide how and why the site processes personal information. Our contact details are at the top of this page."
           },
           {
             "id": "P02",
@@ -170,7 +170,7 @@ const legal: LegalContent = {
           {
             "id": "T01",
             "heading": "Scope",
-            "text": "The operator identified at the top of this page runs the site under the name Nexolary. These terms cover the public website, its demos and its contact features. The privacy notice explains how we handle personal information. You can manage visit measurement in Privacy settings."
+            "text": "Nexolary runs this site. These terms cover the public website, its demos and its contact features. The privacy notice explains how we handle personal information. You can manage visit measurement in Privacy settings."
           },
           {
             "id": "T02",
@@ -323,17 +323,9 @@ const legal: LegalContent = {
   },
   "fields": {
     "operator": "Site operator",
-    "controller": "Data controller",
-    "legalName": "Legal name",
-    "legalForm": "Business status",
-    "registeredIn": "Country of registration or operation",
-    "registration": "Business registration number",
-    "postalContact": "Correspondence address",
+    "businessName": "Business name",
     "businessEmail": "Email",
     "businessPhone": "Phone",
-    "privacyContact": "Privacy enquiries",
-    "officer": "Data protection officer",
-    "representative": "Local representative",
     "effectiveDate": "Effective date",
     "lastUpdated": "Last updated",
     "processingRegister": "How we process your data",
@@ -360,7 +352,6 @@ const legal: LegalContent = {
     "settings": "Privacy settings",
     "rightsRoutes": "Rights and complaints",
     "accessContact": "Accessibility assistance",
-    "coordinator": "Accessibility coordinator",
     "contactMethods": "Contact methods",
     "premises": "Access at our premises",
     "remoteHelp": "Remote service arrangements",

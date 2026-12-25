@@ -43,14 +43,32 @@ describe("legal pages content (owner's legal package)", () => {
   });
 });
 
+describe("site operator box (owner decision 2026-12-25)", () => {
+  it("publishes only the business name, not personal or registration details", () => {
+    expect(Object.keys(LEGAL_FACTS.operator)).toEqual(["name"]);
+    expect(LEGAL_FACTS.operator.name).toBe("Nexolary");
+    expect("privacy" in LEGAL_FACTS).toBe(false);
+    expect("accessibility" in LEGAL_FACTS).toBe(false);
+    for (const l of LOCALES) {
+      const L = getLegal(l);
+      for (const k of ["legalName", "legalForm", "registeredIn", "registration", "postalContact", "controller", "privacyContact", "officer", "representative", "coordinator"]) {
+        expect(k in L.fields).toBe(false);
+      }
+      // The texts no longer point to an operator "named at the top of this page".
+      for (const id of ["P01", "T01"]) {
+        const item = [...L.privacy.groups, ...L.terms.groups].flatMap((g) => g.items).find((i) => i.id === id);
+        expect(item?.text).toContain("Nexolary");
+      }
+    }
+  });
+});
+
 describe("legal release check", () => {
   const complete = () => ({
     approved: true,
-    operator: { legalName: "Synthetic Trader", legalForm: "Sole trader", registeredIn: "Israel", registration: "not-required", postalAddress: "Synthetic address 1", controller: "same" },
+    operator: { name: "Nexolary" },
     contact: { email: "info@nexolary.com", phoneDisplay: "+972 52-995-0500", tel: "+972529950500", monitored: true },
-    privacy: { contact: "Privacy enquiries", officer: "not-required", representative: "not-required" },
     dates: { privacy: { version: "1.0", effective: "2027-01-15" }, terms: { version: "1.0", effective: "2027-01-15" }, accessibility: { lastUpdated: "2027-01-15" } },
-    accessibility: { coordinator: "not-required" },
     tables: { processing: "rows", recipients: "rows", retention: "rows", rights: "rows", reviewAndBarriers: "rows", premisesOrRemote: "rows" },
     behaviour: { visitCountingOffByDefault: true, marketingDisabledUntilApproved: true },
   });
@@ -68,13 +86,13 @@ describe("legal release check", () => {
 
   it("rejects placeholders, blanks, bad dates and mismatched phone numbers", () => {
     const f = complete();
-    f.operator.legalName = "TBD";
-    f.operator.postalAddress = "  ";
+    f.operator.name = "TBD";
+    f.dates.privacy.version = "  ";
     f.dates.terms.effective = "15/01/2027";
     f.contact.tel = "+972500000000";
     const p = legalReleaseProblems(f);
-    expect(p).toContain("operator.legalName: looks like a placeholder");
-    expect(p).toContain("operator.postalAddress: blank");
+    expect(p).toContain("operator.name: looks like a placeholder");
+    expect(p).toContain("dates.privacy.version: blank");
     expect(p).toContain("dates.terms.effective: use YYYY-MM-DD");
     expect(p).toContain("contact: phone display and tel differ");
   });

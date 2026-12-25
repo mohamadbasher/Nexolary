@@ -18,9 +18,7 @@ export function legalReleaseProblems(f: {
   approved: boolean;
   operator: Record<string, Text>;
   contact: { email: string; phoneDisplay: string; tel: string; monitored: boolean };
-  privacy: Record<string, Text>;
   dates: { privacy: { version: Text; effective: Text }; terms: { version: Text; effective: Text }; accessibility: { lastUpdated: Text } };
-  accessibility: Record<string, Text>;
   tables: Record<string, Text>;
   behaviour: Record<string, boolean>;
 }): string[] {
@@ -41,13 +39,11 @@ export function legalReleaseProblems(f: {
   if (!f.contact.monitored) out.push("contact.monitored: owner has not confirmed the email and phone are monitored");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.contact.email)) out.push("contact.email: invalid");
   if (f.contact.tel.replace(/\D/g, "") !== f.contact.phoneDisplay.replace(/\D/g, "")) out.push("contact: phone display and tel differ");
-  for (const [k, v] of Object.entries(f.privacy)) need(`privacy.${k}`, v);
   need("dates.privacy.version", f.dates.privacy.version);
   date("dates.privacy.effective", f.dates.privacy.effective);
   need("dates.terms.version", f.dates.terms.version);
   date("dates.terms.effective", f.dates.terms.effective);
   date("dates.accessibility.lastUpdated", f.dates.accessibility.lastUpdated);
-  for (const [k, v] of Object.entries(f.accessibility)) need(`accessibility.${k}`, v);
   for (const [k, v] of Object.entries(f.tables)) need(`tables.${k}`, v);
   for (const [k, v] of Object.entries(f.behaviour)) if (!v) out.push(`behaviour.${k}: the site does not yet do what the text says`);
   return out;

@@ -18,6 +18,10 @@ for (const locale of LOCALES) {
       // Operator card + one H2 per group; one H3 per item.
       await expect(page.locator(".legal-body > section > h2")).toHaveCount(doc.groups.length);
       await expect(page.locator(".legal-facts h2")).toHaveCount(1);
+      // Site operator box: business name, email, phone and the date only (owner decision 2026-12-25).
+      const f = getLegal(locale).fields;
+      await expect(page.locator(".legal-facts dt")).toHaveText([f.businessName, f.businessEmail, f.businessPhone, kind === "accessibility" ? f.lastUpdated : f.effectiveDate]);
+      await expect(page.locator(".legal-facts dd").first()).toHaveText("Nexolary");
       await expect(page.locator(".legal-item > h3")).toHaveCount(doc.groups.reduce((n, g) => n + g.items.length, 0));
       // Internal ids and package keys never show.
       const text = await page.locator("main").innerText();
