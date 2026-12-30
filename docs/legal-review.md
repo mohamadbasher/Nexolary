@@ -2,7 +2,7 @@
 
 **Status: HOLD — not ready to publish.** `npm run check:legal` lists 8 open items: sign-off, contact cover and the six tables. (25 before the operator box was cut down and the dates were set on 2026-12-25; the site has matched P09 and P12 since 2026-12-30.)
 
-**Live anyway since 2026-12-24 at 23:41, at the owner's request (to test on an iPhone).** The cut-down "Site operator" box went live on 2026-12-25. The pages show the draft banner and "Not confirmed yet" markers. The P09 and P12 mismatches were fixed on branch `rebuild-v2` on 2026-12-30 (counting off by default, marketing box hidden); they stay live until that is deployed.
+**Live anyway since 2026-12-24 at 23:41, at the owner's request (to test on an iPhone).** The cut-down "Site operator" box went live on 2026-12-25. The pages show the draft banner and "Not confirmed yet" markers. The P09 and P12 mismatches were fixed and went live on 2026-12-30 (counting off by default, marketing box hidden), together with the effective date 1 February 2025.
 
 The owner supplied a legal package on 2026-12-24 with new texts for the privacy notice, website terms and accessibility statement, in Arabic, Hebrew and English. The three legal pages on branch `rebuild-v2` now use those texts word for word. The package's private review files, owner worksheet and PDFs were not copied into this repository, because the repository is public.
 
@@ -46,12 +46,12 @@ The owner allowed work on the legal pages only. The changes the package asks for
 | P05 | A person reviews each enquiry | Enquiries go to the staff admin; no automatic processing | Matches the code; the owner confirms the practice |
 | P06 | One-way code from the network address limits repeat submissions | SHA-256 of the IP address with a secret salt; rows are deleted after 24 hours (`server/enquiries.ts`) | Matches. Hosting logs belong to Vercel; their retention is not verified |
 | P08 | No model training on enquiries | No AI service in the code | Matches the code; provider terms are not verified |
-| P09 | Visit counting is off by default | Off until the visitor turns it on in Privacy settings (`lib/analytics.ts`, since 2026-12-30). An older "on" saved during the on-by-default days is not taken as consent | Matches (on branch `rebuild-v2`; live after the next deploy) |
+| P09 | Visit counting is off by default | Off until the visitor turns it on in Privacy settings (`lib/analytics.ts`, since 2026-12-30). An older "on" saved during the on-by-default days is not taken as consent | Matches (live since 2026-12-30) |
 | P09 | Counting excludes messages, form fields, IP addresses and full URLs | Allowlisted names and short values only (`app/api/events/route.ts`, `lib/events.ts`) | Matches |
 | P10 | GPC or DNT stops counting | `browserOptedOut()` | Matches |
 | P11 | Storage table | 5 items, see above | Matches; table shown |
 | P11, T09, A05 | Interactive demos | Demos are hidden for now (`DEMOS_VISIBLE = false`) | Text is ready for when they return |
-| P12 | Marketing only with a separate opt-in, with a working way to stop | The marketing box is hidden and the server records "no" for every enquiry (`MARKETING_OPT_IN = false`, since 2026-12-30). No marketing is sent | Matches (on branch `rebuild-v2`; live after the next deploy). Turn it on only with an approved channel, wording and unsubscribe |
+| P12 | Marketing only with a separate opt-in, with a working way to stop | The marketing box is hidden and the server records "no" for every enquiry (`MARKETING_OPT_IN = false`, since 2026-12-30). No marketing is sent | Matches (live since 2026-12-30). Turn it on only with an approved channel, wording and unsubscribe |
 | P13–P15 | Recipients, roles, countries, safeguards | Hosting: Vercel (functions in `fra1`, Frankfurt; Vercel is a US company). Database: Neon (Frankfurt). Enquiry emails to the owner stay off in production unless the mail settings are added. The provider of the info@ mailbox is unknown | Table waits for the owner and counsel |
 | P14 | WhatsApp gets only generic prefilled text | `content/contact.ts` sends a generic, localised line only | Matches |
 | P16 | No sale or sharing for others' marketing | Nothing in the code shares data | Matches the code; the owner confirms |

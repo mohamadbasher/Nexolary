@@ -7,11 +7,21 @@ Every change to the Nexolary site, newest first.
 - Ideas the owner saved for later go in [future-notes.md](future-notes.md). Remove an idea from there once it is done, and record it here.
 - The reasons behind design and product choices are in [decisions.md](decisions.md).
 
-**Live status:** nexolary.com serves the new site (v2) since 2026-12-22. The latest deploy was on 2026-12-25 and includes every entry up to and including the "Site operator" box one. Later changes are on branch `rebuild-v2` and go live only with the owner's yes (see [release.md](release.md)). Entries written before a deploy may still say "not live yet"; the deploy entry says what went live.
+**Live status:** nexolary.com serves the new site (v2) since 2026-12-22. The latest deploy was on 2026-12-30 and includes every entry up to and including "Visit counting off by default; marketing box hidden". Later changes are on branch `rebuild-v2` and go live only with the owner's yes (see [release.md](release.md)). Entries written before a deploy may still say "not live yet"; the deploy entry says what went live.
 
 ---
 
-## 2026-12-30 — Visit counting off by default; marketing box hidden (not live yet)
+## 2026-12-30 — Deployed to nexolary.com (owner's yes)
+- **Live now** (Vercel production deployment `nexolary-ovdju5eh5`), from branch `rebuild-v2` at commit `f8f7aff`:
+  - legal pages: effective date 1 February 2025, version 1.0
+  - visit counting off by default, the new Privacy settings window, and the marketing box hidden
+- **Checked after deploy:** Hebrew home, English privacy, Hebrew terms, Arabic accessibility, Hebrew contact and English About answer 200. The English privacy page shows "1 February 2025" and the new Privacy settings buttons. On the live Hebrew home page no visit event is sent before the visitor turns counting on, and the switch starts off.
+- The legal pages are still on HOLD (`npm run check:legal`: 8 open items) and keep the draft banner.
+- **No database change** was needed.
+- **Rollback:** promote the previous production deployment (`nexolary-710721940`) in Vercel.
+- **Branch `main`** on GitHub is not moved yet; it changes only on the owner's yes.
+
+## 2026-12-30 — Visit counting off by default; marketing box hidden (live since 2026-12-30)
 - **Owner's go.** The site now does what the privacy notice says (P09 and P12).
 - **Changed:** visit counting is **off until a visitor turns it on** in Privacy settings. Browsers that send GPC or DNT are never counted. An "on" saved before today (when counting was on by default) is not taken as consent.
 - **Changed:** the Privacy settings window uses the legal package's texts: "Allow visit counting", **Save my choice**, **Continue without counting**, a **Close** button, the GPC/DNT message, the "could not save" message, the "saved" confirmation and a link to the storage table on the privacy page. Hebrew and Arabic were written by Claude (only the English of these package items was kept); a native-speaker check is still on the list.
@@ -22,7 +32,7 @@ Every change to the Nexolary site, newest first.
 - **Tests:** new browser tests (nothing counted by default, old "on" ignored, the settings window, GPC) and an intake check that marketing is stored as "no". vitest 99 passed, Playwright 66 passed (11 skipped, paused demo tests), sweep 189 checks with 0 problems.
 - **Not live yet.** Goes live only with the owner's yes.
 
-## 2026-12-25 — Legal pages: effective date 1 February 2025, version 1.0 (not live yet)
+## 2026-12-25 — Legal pages: effective date 1 February 2025, version 1.0 (live since 2026-12-30)
 - **Owner's decision:** the effective date of the privacy notice and the website terms is 1 February 2025 (the owner wrote 1/2/2025, day first), version 1.0. The accessibility statement's "last updated" uses the same date.
 - **Changed:** the date row in the "Site operator" box now shows the date in each language (he «1 בפברואר 2025 · 1.0», ar «1 فبراير 2025 · 1.0», en "1 February 2025 · 1.0") instead of "Not confirmed yet". The box has no "Not confirmed yet" markers left; the draft banner stays.
 - **Changed:** English legal pages show dates the British way, day first.
