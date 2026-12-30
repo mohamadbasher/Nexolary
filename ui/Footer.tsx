@@ -59,7 +59,7 @@ export default function Footer({ locale, d, flush }: { locale: Locale; d: Dict; 
               <li><Link href={href(locale, "/privacy")}>{d.footer.privacy}</Link></li>
               <li><Link href={href(locale, "/terms")}>{d.footer.terms}</Link></li>
               <li><Link href={href(locale, "/accessibility")}>{d.footer.accessibility}</Link></li>
-              <li><ConsentButton t={d.consent} label={d.footer.settings} /></li>
+              <li><ConsentButton t={d.consent} label={d.footer.settings} storageHref={`${href(locale, "/privacy")}#storage`} /></li>
             </ul>
           </div>
         </div>

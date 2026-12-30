@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { sql, type Kysely } from "kysely";
 import type { DB } from "./schema";
+import { MARKETING_OPT_IN } from "@/lib/features";
 import { enquirySchema, marketOpen, normalizePhone, MIN_FILL_MS, type Enquiry } from "@/features/enquiry/schema";
 
 export const CONSENT_TEXT_VERSION = "privacy-draft-2026-12";
@@ -98,7 +99,7 @@ export async function submitEnquiry(db: Kysely<DB>, raw: unknown, ctx: { ipHash:
       }).execute();
       await tx.insertInto("consent_record").values([
         { lead_id: id, kind: "privacy_ack", granted: true, text_version: CONSENT_TEXT_VERSION, locale: e.locale },
-        { lead_id: id, kind: "marketing", granted: e.marketing, text_version: CONSENT_TEXT_VERSION, locale: e.locale },
+        { lead_id: id, kind: "marketing", granted: MARKETING_OPT_IN && e.marketing, text_version: CONSENT_TEXT_VERSION, locale: e.locale },
       ]).execute();
       await tx.insertInto("lead_event").values({ lead_id: id, actor: null, kind: "created", detail: JSON.stringify({ receipt, duplicate: Boolean(dupe) }) }).execute();
       await tx.insertInto("notification_job").values({ lead_id: id, kind: "new_lead_owner", next_at: new Date() }).execute();

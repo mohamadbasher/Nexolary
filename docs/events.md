@@ -18,7 +18,7 @@ Allowlisted dimensions (`app/api/events/route.ts`): locale, market, serviceId, i
 - **Device**: phone / tablet / desktop from the screen width only.
 
 Rules:
-- On by default. A visitor can switch it off in Privacy settings (`ConsentButton`, stored in localStorage `nx_consent_v1`). Browsers that send Global Privacy Control or Do Not Track are never counted. Enquiries work with counting off.
+- Off by default since 2026-12-30 (before that: on by default). Nothing is counted until the visitor turns it on in Privacy settings (`ConsentButton`, stored in localStorage `nx_consent_v1` with `v: 2`; an older "on" without `v: 2` is ignored). Browsers that send Global Privacy Control or Do Not Track are never counted. Enquiries work with counting off.
 - The route answers crawlers, link previews (WhatsApp, Facebook…) and automated/headless browsers with 204 and stores nothing. The Playwright suite runs as "HeadlessChrome" for the same reason.
 - Other sites cannot post events (same-origin check); bodies over 1 KB are refused.
 - Events older than 400 days are deleted by the daily cron (`/api/cron/outbox`, `eventsPurged` in its answer).

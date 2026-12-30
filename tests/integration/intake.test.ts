@@ -22,6 +22,9 @@ describe("L03–L05 intake", () => {
     const lead = await db.selectFrom("lead").selectAll().where("receipt", "=", r.receipt).executeTakeFirstOrThrow();
     expect(lead.ctx_demo).toBe("b2b");
     expect(await count("consent_record")).toBe(2);
+    // The marketing box is hidden (MARKETING_OPT_IN = false), so a "yes" sent anyway is stored as "no".
+    const mkt = await db.selectFrom("consent_record").select("granted").where("lead_id", "=", lead.id).where("kind", "=", "marketing").executeTakeFirstOrThrow();
+    expect(mkt.granted).toBe(false);
     expect(await count("notification_job")).toBe(1);
     expect(await count("lead_event")).toBe(1);
   });

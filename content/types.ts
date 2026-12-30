@@ -131,7 +131,10 @@ export type Dict = {
     tagline: string; company: string; legal: string; privacy: string; terms: string; accessibility: string;
     settings: string; rights: string; contact: string;
   };
-  consent: { title: string; text: string; analytics: string; analyticsHint: string; save: string; saved: string };
+  consent: {
+    title: string; text: string; analytics: string; analyticsHint: string; signal: string; storage: string;
+    save: string; decline: string; saved: string; failed: string; close: string;
+  };
   /** Draft banner on the legal pages. The legal texts themselves live in content/legal/. */
   legal: { draft: string };
   notFound: { title: string; text: string; home: string };

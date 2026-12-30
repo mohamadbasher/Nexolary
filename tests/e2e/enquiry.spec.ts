@@ -12,6 +12,8 @@ test("enquiry → receipt → admin shows it once", async ({ page, browser }) =>
   await page.locator("[data-testid=enquiry-form] button[type=submit]").click();
   await page.fill("#f-notes", "Purchase approvals are slow.");
   await page.check("#f-ack");
+  // The marketing box stays hidden until a channel and wording are approved (MARKETING_OPT_IN, privacy notice P12).
+  await expect(page.locator("#f-mkt")).toHaveCount(0);
   await page.waitForTimeout(2600);
   await page.locator("[data-testid=enquiry-form] button[type=submit]").click();
   const ref = await page.getByTestId("receipt-ref").innerText();

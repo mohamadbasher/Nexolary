@@ -11,6 +11,17 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-30 — Visit counting off by default; marketing box hidden (not live yet)
+- **Owner's go.** The site now does what the privacy notice says (P09 and P12).
+- **Changed:** visit counting is **off until a visitor turns it on** in Privacy settings. Browsers that send GPC or DNT are never counted. An "on" saved before today (when counting was on by default) is not taken as consent.
+- **Changed:** the Privacy settings window uses the legal package's texts: "Allow visit counting", **Save my choice**, **Continue without counting**, a **Close** button, the GPC/DNT message, the "could not save" message, the "saved" confirmation and a link to the storage table on the privacy page. Hebrew and Arabic were written by Claude (only the English of these package items was kept); a native-speaker check is still on the list.
+- **Removed (hidden):** the optional marketing box on the enquiry form. The server stores "no" for marketing on every enquiry, whatever is sent. Switch: `MARKETING_OPT_IN` in `lib/features.ts`.
+- **Changed:** links inside the settings window look like links (it sits in the footer and took the footer's grey style).
+- **Changed:** `npm run check:legal` now lists 8 open items (still HOLD): sign-off, contact cover and the six tables.
+- **Effect:** the admin's visit counts will now come only from visitors who turn counting on, so they will be much lower. Enquiries are not affected.
+- **Tests:** new browser tests (nothing counted by default, old "on" ignored, the settings window, GPC) and an intake check that marketing is stored as "no". vitest 99 passed, Playwright 66 passed (11 skipped, paused demo tests), sweep 189 checks with 0 problems.
+- **Not live yet.** Goes live only with the owner's yes.
+
 ## 2026-12-25 — Legal pages: effective date 1 February 2025, version 1.0 (not live yet)
 - **Owner's decision:** the effective date of the privacy notice and the website terms is 1 February 2025 (the owner wrote 1/2/2025, day first), version 1.0. The accessibility statement's "last updated" uses the same date.
 - **Changed:** the date row in the "Site operator" box now shows the date in each language (he «1 בפברואר 2025 · 1.0», ar «1 فبراير 2025 · 1.0», en "1 February 2025 · 1.0") instead of "Not confirmed yet". The box has no "Not confirmed yet" markers left; the draft banner stays.

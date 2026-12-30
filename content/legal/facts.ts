@@ -56,10 +56,10 @@ export const LEGAL_FACTS = {
 
   /** The site's behaviour must match what the texts say. Each flag is set only after the code is changed and tested. */
   behaviour: {
-    /** P09, P10, U13: visit counting starts OFF and runs only after the visitor turns it on. (Today: on by default.) */
-    visitCountingOffByDefault: false,
-    /** P12: marketing opt-ins stay hidden and disabled until a channel and wording are approved. (Today: shown on the form.) */
-    marketingDisabledUntilApproved: false,
+    /** P09, P10, U13: visit counting starts OFF and runs only after the visitor turns it on. Done 2026-12-30 (lib/analytics.ts). */
+    visitCountingOffByDefault: true,
+    /** P12: marketing opt-ins stay hidden and disabled until a channel and wording are approved. Done 2026-12-30 (MARKETING_OPT_IN). */
+    marketingDisabledUntilApproved: true,
   },
 };
 

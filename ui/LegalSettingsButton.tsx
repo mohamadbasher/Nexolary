@@ -6,7 +6,7 @@
  */
 export default function LegalSettingsButton({ label }: { label: string }) {
   return (
-    <button type="button" className="btn btn-outline btn-sm" onClick={() => document.querySelector<HTMLButtonElement>("footer button.linklike")?.click()}>
+    <button type="button" className="btn btn-outline btn-sm" onClick={() => document.querySelector<HTMLButtonElement>("footer [data-consent-open]")?.click()}>
       {label}
     </button>
   );

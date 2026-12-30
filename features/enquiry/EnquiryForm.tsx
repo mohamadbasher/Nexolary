@@ -7,6 +7,7 @@ import { LOCALES, LOCALE_NAMES, type Locale } from "@/lib/i18n";
 import { MARKETS, MARKET_CODES, TIMEZONES, type Market } from "@/content/markets";
 import { readMarket, writeMarket } from "@/lib/market-client";
 import { track } from "@/lib/analytics";
+import { MARKETING_OPT_IN } from "@/lib/features";
 import { plural } from "@/lib/plural";
 import { IconAlert, IconCheck } from "@/ui/icons";
 import { normalizePhone } from "./schema";
@@ -157,7 +158,7 @@ export default function EnquiryForm(p: Props) {
     const body = {
       attemptKey: key, locale: p.locale, name: v.name.trim(), company: v.company.trim(), market: v.market, service: v.service,
       channel: v.channel, email: v.email.trim(), callingCode: v.callingCode, phone: v.phone.trim(), replyLanguage: v.replyLanguage,
-      tools: v.tools.trim(), notes: v.notes.trim(), contactTime: v.contactTime, timezone: v.timezone, ack: v.ack, marketing: v.marketing,
+      tools: v.tools.trim(), notes: v.notes.trim(), contactTime: v.contactTime, timezone: v.timezone, ack: v.ack, marketing: MARKETING_OPT_IN && v.marketing,
       context: ctx, website: v.website, elapsedMs: Math.max(0, Date.now() - openedAt.current),
     };
     try {
@@ -360,10 +361,12 @@ export default function EnquiryForm(p: Props) {
             <span>{t.ack}</span>
           </label>
           {errMsg("ack")}
-          <label className="check" htmlFor="f-mkt">
-            <input id="f-mkt" type="checkbox" checked={v.marketing} onChange={(e) => set("marketing", e.target.checked)} aria-describedby="mkt-hint" />
-            <span>{t.marketing}<span className="hint" id="mkt-hint" style={{ display: "block" }}>{t.marketingHint}</span></span>
-          </label>
+          {MARKETING_OPT_IN && (
+            <label className="check" htmlFor="f-mkt">
+              <input id="f-mkt" type="checkbox" checked={v.marketing} onChange={(e) => set("marketing", e.target.checked)} aria-describedby="mkt-hint" />
+              <span>{t.marketing}<span className="hint" id="mkt-hint" style={{ display: "block" }}>{t.marketingHint}</span></span>
+            </label>
+          )}
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <button type="button" className="btn btn-outline" onClick={() => setStep(1)}>{t.prev}</button>
             <button type="submit" className="btn btn-pine" style={{ flex: 1 }} disabled={sending} aria-busy={sending}>{sending ? t.sending : t.send}</button>

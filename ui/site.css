@@ -1106,6 +1106,8 @@ dialog.modal { border: 1px solid var(--border-2); border-radius: var(--r-xl); pa
 dialog.modal::backdrop { background: rgb(3 3 8 / 70%); backdrop-filter: blur(4px); }
 dialog.modal .inner { padding: var(--s6); display: grid; gap: var(--s4); }
 dialog.modal p { color: var(--muted); }
+/* The privacy settings dialog sits inside the footer: keep its links looking like links. */
+dialog.modal a { color: var(--brand-2); text-decoration: underline; }
 
 .draft-banner { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); border-radius: var(--r-md); padding: 12px 16px; font-weight: 700; }
 .prose { max-width: 760px; }

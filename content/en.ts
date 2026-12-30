@@ -732,9 +732,15 @@ const en: Dict = {
   },
   consent: {
     title: "Privacy settings",
-    text: "We use only what is needed to run the site, plus anonymous visit statistics that help us improve it: no cookies, no names, no IP addresses. You can turn the counting off here.",
-    analytics: "Anonymous visit statistics", analyticsHint: "We count visits to pages and sections, as well as clicks on contact buttons. No cookies, names, contact details, messages or IP addresses. On by default; browsers that send a Do Not Track or Global Privacy Control signal are never counted.",
-    save: "Save", saved: "Saved",
+    text: "We use technical data needed to serve pages, protect the form and remember your choice where possible. You can browse and request a quote with counting off.",
+    analytics: "Allow visit counting",
+    analyticsHint: "We count views of pages and home-page sections and clicks on contact buttons by device type and broad referral source. Off unless you turn it on. You can change your mind here at any time.",
+    signal: "Counting is off because your browser sends a GPC or DNT signal. It will not restart automatically if the signal stops.",
+    storage: "What is stored in my browser and for how long?",
+    save: "Save my choice", decline: "Continue without counting",
+    saved: "Your choice was saved in this browser. Change it in Privacy settings.",
+    failed: "We could not save your choice. Counting is off on this page. You can continue without enabling it.",
+    close: "Close",
   },
   legal: {
     draft: "Draft for owner and legal review. This text is not final.",

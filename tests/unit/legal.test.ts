@@ -73,11 +73,12 @@ describe("legal release check", () => {
     behaviour: { visitCountingOffByDefault: true, marketingDisabledUntilApproved: true },
   });
 
-  it("holds the release today (facts missing, site behaviour not matching the text)", () => {
+  it("holds the release today (sign-off and tables missing), while the site already does what P09 and P12 say", () => {
     const p = legalReleaseProblems(LEGAL_FACTS);
     expect(p.length).toBeGreaterThan(0);
     expect(p).toContain("approved: owner and legal sign-off not recorded");
-    expect(p.some((x) => x.startsWith("behaviour.visitCountingOffByDefault"))).toBe(true);
+    expect(p).toContain("tables.processing: not confirmed");
+    expect(p.some((x) => x.startsWith("behaviour."))).toBe(false);
   });
 
   it("passes only with every fact confirmed", () => {

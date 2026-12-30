@@ -1,8 +1,8 @@
 # Legal pages — review status (updated 2026-12-25)
 
-**Status: HOLD — not ready to publish.** `npm run check:legal` lists 10 open items (25 before the operator box was cut down and the dates were set on 2026-12-25).
+**Status: HOLD — not ready to publish.** `npm run check:legal` lists 8 open items: sign-off, contact cover and the six tables. (25 before the operator box was cut down and the dates were set on 2026-12-25; the site has matched P09 and P12 since 2026-12-30.)
 
-**Live anyway since 2026-12-24 at 23:41, at the owner's request (to test on an iPhone).** The cut-down "Site operator" box went live on 2026-12-25. The pages show the draft banner and "Not confirmed yet" markers. The P09 mismatch (counting is still on by default) is live until the owner decides.
+**Live anyway since 2026-12-24 at 23:41, at the owner's request (to test on an iPhone).** The cut-down "Site operator" box went live on 2026-12-25. The pages show the draft banner and "Not confirmed yet" markers. The P09 and P12 mismatches were fixed on branch `rebuild-v2` on 2026-12-30 (counting off by default, marketing box hidden); they stay live until that is deployed.
 
 The owner supplied a legal package on 2026-12-24 with new texts for the privacy notice, website terms and accessibility statement, in Arabic, Hebrew and English. The three legal pages on branch `rebuild-v2` now use those texts word for word. The package's private review files, owner worksheet and PDFs were not copied into this repository, because the repository is public.
 
@@ -46,12 +46,12 @@ The owner allowed work on the legal pages only. The changes the package asks for
 | P05 | A person reviews each enquiry | Enquiries go to the staff admin; no automatic processing | Matches the code; the owner confirms the practice |
 | P06 | One-way code from the network address limits repeat submissions | SHA-256 of the IP address with a secret salt; rows are deleted after 24 hours (`server/enquiries.ts`) | Matches. Hosting logs belong to Vercel; their retention is not verified |
 | P08 | No model training on enquiries | No AI service in the code | Matches the code; provider terms are not verified |
-| **P09** | **Visit counting is off by default** | **Counting is ON by default (`lib/analytics.ts`)** | **Does not match. Needs a code change (permission)** |
+| P09 | Visit counting is off by default | Off until the visitor turns it on in Privacy settings (`lib/analytics.ts`, since 2026-12-30). An older "on" saved during the on-by-default days is not taken as consent | Matches (on branch `rebuild-v2`; live after the next deploy) |
 | P09 | Counting excludes messages, form fields, IP addresses and full URLs | Allowlisted names and short values only (`app/api/events/route.ts`, `lib/events.ts`) | Matches |
 | P10 | GPC or DNT stops counting | `browserOptedOut()` | Matches |
 | P11 | Storage table | 5 items, see above | Matches; table shown |
 | P11, T09, A05 | Interactive demos | Demos are hidden for now (`DEMOS_VISIBLE = false`) | Text is ready for when they return |
-| **P12** | **Marketing only with a separate opt-in, with a working way to stop** | **The form shows an optional marketing box; no sending or unsubscribe system exists** | **The package asks to hide it until a channel and wording are approved (permission)** |
+| P12 | Marketing only with a separate opt-in, with a working way to stop | The marketing box is hidden and the server records "no" for every enquiry (`MARKETING_OPT_IN = false`, since 2026-12-30). No marketing is sent | Matches (on branch `rebuild-v2`; live after the next deploy). Turn it on only with an approved channel, wording and unsubscribe |
 | P13–P15 | Recipients, roles, countries, safeguards | Hosting: Vercel (functions in `fra1`, Frankfurt; Vercel is a US company). Database: Neon (Frankfurt). Enquiry emails to the owner stay off in production unless the mail settings are added. The provider of the info@ mailbox is unknown | Table waits for the owner and counsel |
 | P14 | WhatsApp gets only generic prefilled text | `content/contact.ts` sends a generic, localised line only | Matches |
 | P16 | No sale or sharing for others' marketing | Nothing in the code shares data | Matches the code; the owner confirms |
@@ -66,8 +66,8 @@ The owner allowed work on the legal pages only. The changes the package asks for
 
 These are parts of the package outside the legal pages:
 
-1. **Visit counting off by default.** Includes the new Privacy settings texts (U11–U15, U17–U20): save and decline buttons, the GPC/DNT message and the saving-failed message. This is needed before P09 is true.
-   - Consequence: the visit counts in the admin will fall to the few visitors who turn counting on.
+1. ~~**Visit counting off by default.**~~ Done 2026-12-30 on the owner's go, with the Privacy settings texts (U11–U15, U17–U20; Hebrew and Arabic written by Claude because only the English of these items was kept): Save my choice, Continue without counting, the GPC/DNT message, the saving-failed message and the link to the storage table.
+   - Consequence: the visit counts in the admin now come only from visitors who turn counting on.
 2. **Enquiry form:**
    - notice before the first field (U01)
    - privacy link on both steps (U02)
@@ -76,7 +76,7 @@ These are parts of the package outside the legal pages:
    - receipt text (U05)
    - "could not confirm receipt" message (U10)
    - error guidance (U25)
-   - hide the marketing box until approved (U06, U07; the server would also refuse it)
+   - ~~hide the marketing box until approved (U06, U07)~~ done 2026-12-30: `MARKETING_OPT_IN = false` in `lib/features.ts`; the server stores "no" whatever is sent
    - closed-market text (U27)
 3. **Note before WhatsApp links (U08):** on the contact page, the home page, the footer and the floating button.
 4. **Demo pages (hidden now):** the simulation note (U16) and "request a walkthrough" (U24).

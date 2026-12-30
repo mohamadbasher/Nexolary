@@ -34,8 +34,28 @@ test.describe("floating WhatsApp button", () => {
 });
 
 test.describe("anonymous visit counts", () => {
-  test("a page view is sent on load with a page key, and nothing identifying", async ({ page }) => {
+  test("nothing is counted until the visitor turns counting on", async ({ page }) => {
+    let calls = 0;
+    page.on("request", (r) => { if (r.url().endsWith("/api/events")) calls++; });
+    await page.goto("/he");
+    await page.mouse.wheel(0, 3000);
+    await page.waitForTimeout(1500);
+    expect(calls).toBe(0);
+  });
+
+  test("an old \"on\" choice from the on-by-default days is not taken as consent", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("nx_consent_v1", JSON.stringify({ analytics: true, at: "2026-12-20T10:00:00.000Z" })));
+    let calls = 0;
+    page.on("request", (r) => { if (r.url().endsWith("/api/events")) calls++; });
+    await page.goto("/en");
+    await page.mouse.wheel(0, 3000);
+    await page.waitForTimeout(1500);
+    expect(calls).toBe(0);
+  });
+
+  test("once turned on, a page view is sent on load with a page key, and nothing identifying", async ({ page }) => {
     // Keep a copy of each beacon body (Playwright cannot read a beacon's Blob), then send it as usual.
+    await page.addInitScript(() => localStorage.setItem("nx_consent_v1", JSON.stringify({ analytics: true, v: 2 })));
     await page.addInitScript(() => {
       const w = window as Window & { __beacons?: string[] };
       w.__beacons = [];
@@ -54,8 +74,36 @@ test.describe("anonymous visit counts", () => {
     expect(JSON.stringify(body)).not.toMatch(/https?:|@/);
   });
 
+  test("Privacy settings: off at first, Save my choice turns it on, Continue without counting turns it off", async ({ page }) => {
+    await page.goto("/en");
+    await page.locator("footer [data-consent-open]").click();
+    const dialog = page.locator("dialog[open]");
+    const box = dialog.locator('input[type="checkbox"]');
+    await expect(box).not.toBeChecked();
+    await expect(box).toBeEnabled();
+    await expect(dialog.getByRole("link", { name: "What is stored in my browser and for how long?" })).toHaveAttribute("href", "/en/privacy#storage");
+    await box.check();
+    await dialog.getByRole("button", { name: "Save my choice" }).click();
+    await expect(dialog.getByRole("status")).toHaveText("Your choice was saved in this browser. Change it in Privacy settings.");
+    expect(JSON.parse((await page.evaluate(() => localStorage.getItem("nx_consent_v1")))!)).toMatchObject({ analytics: true, v: 2 });
+    await dialog.getByRole("button", { name: "Continue without counting" }).click();
+    await expect(box).not.toBeChecked();
+    expect(JSON.parse((await page.evaluate(() => localStorage.getItem("nx_consent_v1")))!)).toMatchObject({ analytics: false, v: 2 });
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+  });
+
+  test("Privacy settings: a GPC signal keeps counting off and the switch disabled", async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, "globalPrivacyControl", { get: () => true }));
+    await page.goto("/he");
+    await page.locator("footer [data-consent-open]").click();
+    const dialog = page.locator("dialog[open]");
+    await expect(dialog.getByRole("note")).toContainText("GPC");
+    await expect(dialog.locator('input[type="checkbox"]')).toBeDisabled();
+  });
+
   test("switching it off in Privacy settings stops all counting", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("nx_consent_v1", JSON.stringify({ analytics: false })));
+    await page.addInitScript(() => localStorage.setItem("nx_consent_v1", JSON.stringify({ analytics: false, v: 2 })));
     let calls = 0;
     page.on("request", (r) => { if (r.url().endsWith("/api/events")) calls++; });
     await page.goto("/he");
