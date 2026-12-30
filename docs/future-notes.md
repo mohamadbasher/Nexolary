@@ -60,3 +60,10 @@ The new texts are on the three legal pages, word for word in all three languages
   - deletion jobs
 - **Release:** `npm run check:legal` must print READY before these pages go live. Remember that `rebuild-v2` also carries the other pending changes.
 
+
+## 7. Ads — landing pages built, next steps (saved 2026-12-30)
+Ad landing pages for people starting a business are built, in Hebrew, Arabic and English: `/{he|ar|en}/start/apps`, `/start/websites`, `/start/online-shops` (`content/start/`). Each page has: hero with "What you get", "Is this for you?", four steps, "Why Nexolary" (the owner's About cards), "What we'll need from you", six questions and a closing band. No prices; the price question says it comes in the written proposal.
+- **Owner reviews the texts** (the Hebrew and Arabic were written by Claude; the English copy is there for the review).
+- **Ad links:** add `?src=meta` or `?src=google` to the page address, e.g. `https://nexolary.com/he/start/apps?src=meta`. The enquiry then shows `start-apps-meta` in the admin.
+- **Before spending:** enquiry email alerts (Resend), a Nexolary Facebook/Instagram page and ad account, admin password + 2-step login. Ads in Israel only at first.
+- **Later:** a "Projects we built" block on these pages once real case studies are approved (#1); a Meta pixel only together with a consent banner and updated privacy text.

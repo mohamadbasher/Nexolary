@@ -11,6 +11,19 @@ Every change to the Nexolary site, newest first.
 
 ---
 
+## 2026-12-30 — Ad landing pages for apps, websites and online shops (not live yet)
+- **Owner's go.** Three landing pages for people starting a business, in Hebrew and Arabic for the ads, plus English for the owner's review:
+  - `/he/start/apps`, `/ar/start/apps`, `/en/start/apps`
+  - `/he/start/websites`, `/ar/start/websites`, `/en/start/websites`
+  - `/he/start/online-shops`, `/ar/start/online-shops`, `/en/start/online-shops`
+- **Added:** each page has a hero with "What you get", "Is this for you?" (three situations), "How it works" (four steps), "Why Nexolary" (the owner's four About cards), "What we'll need from you", six common questions and a closing band. Buttons: the enquiry form (service pre-selected) and WhatsApp.
+- **No prices, no invented clients or numbers.** The cost question says the price comes in the written proposal after a short conversation.
+- **Ad tracking without a pixel:** the form button carries `src=start-apps` (or websites / online-shops). If the ad link adds `?src=meta` or `?src=google`, the enquiry shows `start-apps-meta` etc. in the admin.
+- **Hidden from search:** noindex, not in the sitemap, not linked from the menus. Not blocked in robots.txt, so Meta and Google can review them.
+- **Copy:** written by Claude in the site's style (Hebrew plural address, Arabic singular, British English); waits for the owner's review.
+- **Tests:** 12 new browser tests (every page and language: one H1, noindex, form button, WhatsApp, no sideways scroll on a 320 px phone; ad `src` joined or ignored; not in the sitemap or menus) and 4 unit checks. vitest 103 passed, Playwright 78 passed (11 skipped), sweep 189 checks with 0 problems.
+- **Not live yet.** Goes live only with the owner's yes.
+
 ## 2026-12-30 — Deployed to nexolary.com (owner's yes)
 - **Live now** (Vercel production deployment `nexolary-ovdju5eh5`), from branch `rebuild-v2` at commit `f8f7aff`:
   - legal pages: effective date 1 February 2025, version 1.0

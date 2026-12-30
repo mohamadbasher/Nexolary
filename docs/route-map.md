@@ -17,6 +17,7 @@ reciprocal `hreflang` + `x-default`.
 | `/{locale}/about`, `/process`, `/contact` | |
 | `/{locale}/privacy`, `/terms`, `/accessibility` | Marked as drafts pending legal review |
 | `/{locale}/campaigns/{slug}` | Campaign landing pages, `noindex`, only in their own locale |
+| `/{locale}/start/{offer}` | Ad landing pages for new businesses: `apps`, `websites`, `online-shops` (all three languages; ads run in Hebrew and Arabic). `noindex`, not in the sitemap or menus, not blocked in `robots.txt` so ad platforms can check them. The main button opens the form with the service and `src=start-{offer}`; an ad link's own `?src=` is joined (e.g. `start-apps-meta`) |
 
 Sitemap: 126 URLs (campaigns excluded). `robots.txt` disallows `/admin`, `/api/`, campaigns.
 

@@ -10,6 +10,8 @@ describe("pageKeyOf", () => {
     ["/en/industries/distributors", "industry-distributors"],
     ["/he/demos/wholesale-order", "demo-wholesale-order"],
     ["/ar/campaigns/restaurants", "campaign-restaurants"],
+    ["/he/start/apps", "start-apps"],
+    ["/ar/start/online-shops", "start-online-shops"],
     ["/he/about?x=1#team", "about"],
     ["/he/privacy", "privacy"],
   ])("%s → %s", (path, key) => expect(pageKeyOf(path)).toBe(key));

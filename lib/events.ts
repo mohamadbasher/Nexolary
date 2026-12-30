@@ -51,6 +51,7 @@ export function pageKeyOf(pathname: string): string {
     if (a === "industries") return `industry-${b}`;
     if (a === "demos") return `demo-${b}`;
     if (a === "campaigns") return `campaign-${b}`.slice(0, 40);
+    if (a === "start") return `start-${b}`.slice(0, 40);
   }
   return "other";
 }

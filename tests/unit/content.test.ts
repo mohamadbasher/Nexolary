@@ -5,6 +5,8 @@ import { DEMO_IDS, GROUP_ORDER, INDUSTRIES, INDUSTRY_SLUGS, SERVICES, SERVICE_ID
 import { containsPrice } from "@/lib/content-guard";
 import { demoStrings } from "@/features/demos/strings";
 import { CAMPAIGNS } from "@/content/campaigns";
+import { getStart } from "@/content/start";
+import { START_OFFERS, START_SERVICE } from "@/content/start/types";
 
 function strings(v: unknown, path = "", out: [string, string][] = []): [string, string][] {
   if (typeof v === "string") out.push([path, v]);
@@ -77,6 +79,23 @@ describe("campaigns", () => {
       expect(INDUSTRY_SLUGS).toContain(c.industry);
       expect(DEMO_IDS).toContain(c.demo);
     }
+  });
+});
+
+describe("ad landing pages (/start/…)", () => {
+  it("have the same shape in all three languages, no prices, no empty text", () => {
+    const shape = (l: (typeof LOCALES)[number]) => strings(getStart(l)).map(([p]) => p).join("|");
+    for (const l of LOCALES) {
+      expect(shape(l)).toBe(shape("en"));
+      for (const [p, s] of strings(getStart(l))) {
+        expect(s.trim(), `${l} ${p}`).not.toBe("");
+        expect(containsPrice(s), `${l} ${p}: ${s}`).toBe(false);
+      }
+    }
+  });
+  it("cover apps, websites and online shops, each pre-selecting a real service", () => {
+    expect([...START_OFFERS]).toEqual(["apps", "websites", "online-shops"]);
+    for (const o of START_OFFERS) expect(SERVICES.some((s) => s.slug === START_SERVICE[o])).toBe(true);
   });
 });
 
